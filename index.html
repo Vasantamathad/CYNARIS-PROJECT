@@ -386,7 +386,7 @@
     <div class="nav-actions">
       <div class="milestone-pill">
         <span class="dot"></span>
-        <span>Milestone 1: Checkpoint 1 (Approved · 20%)</span>
+        <span>Week 1 & 3 Approved · Week 6 Deep-Dive Ready</span>
       </div>
       <a href="https://github.com/Vasantamathad/CYNARIS-PROJECT" target="_blank" class="btn-action" style="background:#1e293b; display:inline-flex; align-items:center; gap:6px;">
         <svg height="15" width="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -405,6 +405,7 @@
   <nav class="tab-bar">
     <button class="tab-btn active" onclick="switchTab('dashboard')">📊 C-Suite BI Dashboard</button>
     <button class="tab-btn" onclick="switchTab('pipeline')">⚙️ Repeatable Data Pipeline (ETL & Metrics)</button>
+    <button class="tab-btn" onclick="switchTab('deepdive')">🔬 Week 6: Deep-Dive Analytics</button>
     <button class="tab-btn" onclick="switchTab('brief')">📑 Stakeholder Brief & Questions</button>
     <button class="tab-btn" onclick="switchTab('countries')">🌍 12-Country Performance</button>
     <button class="tab-btn" onclick="switchTab('clients')">👥 50 Client Profitability Matrix</button>
@@ -791,7 +792,355 @@ def calculate_baseline_metrics(df_clean):
       </div>
     </section>
 
-    <section id="tab-brief" class="tab-content">
+    
+    <!-- TAB: WEEK 6 DEEP-DIVE ANALYTICS -->
+    <section id="tab-deepdive" class="tab-content">
+      <div class="card" style="margin-bottom: 24px; border-left: 5px solid var(--lime);">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Week 6: Deep-Dive Analytics — Segmentation, Cohorts, Hypothesis Testing & Predictive ML</div>
+            <div class="card-subtitle">Executed via pure-Python engine (deep_dive_analysis.py) on tradesight.db · 1,250 Orders · 50 Clients · Zero Leakage</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://github.com/Vasantamathad/CYNARIS-PROJECT/blob/main/deep_dive_analysis.py" target="_blank" class="btn-action" style="background:#0d2b33; font-size:12px;">
+              🐍 deep_dive_analysis.py
+            </a>
+            <a href="https://github.com/Vasantamathad/CYNARIS-PROJECT/blob/main/tradesight_week6_deep_dive_analysis.ipynb" target="_blank" class="btn-action" style="background:#007f86; font-size:12px;">
+              📓 Week 6 Notebook
+            </a>
+            <a href="/week6" target="_blank" class="btn-action" style="background:#9abf00; color:#0d2b33; font-size:12px;">
+              📄 Formal Deep-Dive Report
+            </a>
+          </div>
+        </div>
+        <p style="font-size: 13.5px; color: #475569; margin-top: 8px;">
+          Methodology & Assumptions: Snapshot date <code>2026-02-28</code>; standardized 5D K-Means++ (<code>k=4</code> selected via Silhouette optimization across <code>k=2..6</code>); Welch's unequal-variance <em>t</em>-tests &amp; Chi-Square at <code>&alpha;=0.05</code>; stratified 80/20 holdout &amp; 5-fold CV for zero-leakage predictive models.
+        </p>
+      </div>
+
+      <!-- Top 4 Deep-Dive KPI Cards -->
+      <div class="kpi-row" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 24px;">
+        <div class="kpi-card teal">
+          <div class="kpi-title">K-Means Segments (k=4)</div>
+          <div class="kpi-val">7 Champions = 28%</div>
+          <div class="kpi-desc">Silhouette = 0.263 · ₹13.85 Cr Profit from top 7 clients</div>
+        </div>
+        <div class="kpi-card lime">
+          <div class="kpi-title">Peak Cohort Expansion</div>
+          <div class="kpi-val">182.3% NRR</div>
+          <div class="kpi-desc">2022 Vintage (₹4.09 Cr/client) vs 2024 Friction (18.33% Exc)</div>
+        </div>
+        <div class="kpi-card" style="border-top-color: var(--danger);">
+          <div class="kpi-title">Special License Risk Odds</div>
+          <div class="kpi-val">2.94x Higher</div>
+          <div class="kpi-desc">Chi2 = 48.78, p &lt; 0.0001 (27.05% vs 11.20% flagged)</div>
+        </div>
+        <div class="kpi-card" style="border-top-color: var(--success);">
+          <div class="kpi-title">ML Compliance Recovery</div>
+          <div class="kpi-val">+₹49.35 Lakh</div>
+          <div class="kpi-desc">Test ROC-AUC 0.7137 · 50% reduction saves 754 days</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; margin-bottom: 24px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">1. Behavioral K-Means Client Clusters (Total Profit vs Exception %)</div>
+              <div class="card-subtitle">50 Clients segmented on standardized Recency, Frequency, Profit, Margin &amp; Compliance Risk</div>
+            </div>
+          </div>
+          <canvas id="ddClusterChart" height="220"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">2. Onboarding Cohort Performance (Rev/Client vs Q4/Q1 NRR %)</div>
+              <div class="card-subtitle">2022 cohort leads maturity (₹4.09 Cr/client, 182.3% NRR); 2024 cohort shows onboarding friction</div>
+            </div>
+          </div>
+          <canvas id="ddCohortChart" height="220"></canvas>
+        </div>
+      </div>
+
+      <!-- Segmentation Table -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Pillar 1: RFM + K-Means Client Segmentation Centroids (k=4, Silhouette = 0.263)</div>
+            <div class="card-subtitle">Note: Tier 4 - Growth CRM accounts average ₹1.20 Cr profit/client, outperforming Tier 1 - Strategic (₹0.87 Cr/client)</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Segment Persona</th>
+                <th>Clients</th>
+                <th>Avg Recency</th>
+                <th>Avg Orders</th>
+                <th>Total Gross Profit</th>
+                <th>Avg Margin %</th>
+                <th>Exception Rate</th>
+                <th>Avg OTD %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cluster B: Core Volume Steady Anchors</strong></td>
+                <td>23</td>
+                <td>12.2 days</td>
+                <td>24.4</td>
+                <td><strong>₹20.55 Cr</strong></td>
+                <td>27.49%</td>
+                <td><span class="badge badge-yellow">14.51%</span></td>
+                <td>34.1%</td>
+              </tr>
+              <tr>
+                <td><strong>Cluster A: Core High-Value Champions</strong></td>
+                <td>7</td>
+                <td>4.9 days</td>
+                <td>35.3</td>
+                <td><strong>₹13.85 Cr</strong></td>
+                <td>29.27%</td>
+                <td><span class="badge badge-yellow">15.76%</span></td>
+                <td>36.1%</td>
+              </tr>
+              <tr>
+                <td><strong>Cluster C: High-Margin Compliance-Friction</strong></td>
+                <td>13</td>
+                <td>9.0 days</td>
+                <td>22.5</td>
+                <td><strong>₹10.63 Cr</strong></td>
+                <td>30.79%</td>
+                <td><span class="badge badge-red">20.38%</span></td>
+                <td>29.9%</td>
+              </tr>
+              <tr>
+                <td><strong>Cluster D: Cooling / High-Recency Accounts</strong></td>
+                <td>7</td>
+                <td>56.0 days</td>
+                <td>21.1</td>
+                <td><strong>₹4.44 Cr</strong></td>
+                <td>29.47%</td>
+                <td><span class="badge badge-green">10.99%</span></td>
+                <td>31.2%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cohort Table -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Pillar 2: Onboarding Vintage Cohort Retention &amp; Net Revenue Retention (2021–2024)</div>
+            <div class="card-subtitle">2025-Q1 baseline active retention held at 100.0% through 2025-Q4 and 95.9% in partial 2026-Q1</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Cohort</th>
+                <th>Clients</th>
+                <th>Orders</th>
+                <th>Orders/Client</th>
+                <th>Rev/Client</th>
+                <th>Profit/Client</th>
+                <th>Margin %</th>
+                <th>Exc Rate %</th>
+                <th>2025-Q1 Active</th>
+                <th>2025-Q4 Active</th>
+                <th>Q4/Q1 NRR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2021 Cohort</strong></td>
+                <td>16</td>
+                <td>421</td>
+                <td>26.31</td>
+                <td>₹3.43 Cr</td>
+                <td>₹0.99 Cr</td>
+                <td>28.91%</td>
+                <td><span class="badge badge-green">14.73%</span></td>
+                <td>100.0%</td>
+                <td>100.0%</td>
+                <td><strong style="color:var(--teal);">144.8%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>2022 Cohort</strong></td>
+                <td>11</td>
+                <td>284</td>
+                <td>25.82</td>
+                <td>₹4.09 Cr</td>
+                <td>₹1.17 Cr</td>
+                <td>28.55%</td>
+                <td><span class="badge badge-green">14.08%</span></td>
+                <td>100.0%</td>
+                <td>100.0%</td>
+                <td><strong style="color:var(--teal);">182.3%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>2023 Cohort</strong></td>
+                <td>11</td>
+                <td>294</td>
+                <td>26.73</td>
+                <td>₹3.97 Cr</td>
+                <td>₹1.13 Cr</td>
+                <td>28.40%</td>
+                <td><span class="badge badge-red">17.01%</span></td>
+                <td>100.0%</td>
+                <td>100.0%</td>
+                <td><strong style="color:var(--teal);">107.3%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>2024 Cohort</strong></td>
+                <td>12</td>
+                <td>251</td>
+                <td>20.92</td>
+                <td>₹2.39 Cr</td>
+                <td>₹0.69 Cr</td>
+                <td>28.96%</td>
+                <td><span class="badge badge-red">18.33%</span></td>
+                <td>91.7%</td>
+                <td>100.0%</td>
+                <td><strong style="color:var(--teal);">106.4%</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Hypothesis Testing Table -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Pillar 3: Statistical Hypothesis Testing Matrix (All 7 Tests Significant at p &lt; 0.0001)</div>
+            <div class="card-subtitle">Two-tailed Welch t-tests, Pearson Chi-Square, One-Way ANOVA, and Pearson r on n=1,250 shipments</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Hypothesis &amp; Statistical Method</th>
+                <th>Test Statistic</th>
+                <th>p-Value</th>
+                <th>Effect Size</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>H1</strong></td>
+                <td><strong>Products requiring special export licenses exhibit higher compliance exception rates</strong><br><span style="font-size:11.5px; color:#64748b;">Pearson Chi-Square Test of Independence (2x2) + Odds Ratio</span></td>
+                <td><code>Chi2 = 48.7782</code><br><span style="font-size:11px; color:#64748b;">(df=1)</span></td>
+                <td><strong style="color:var(--teal);">< 0.0001</strong></td>
+                <td>OR = 2.94x (Cramer V = 0.198)</td>
+                <td><span class="badge badge-green">REJECT H0</span></td>
+              </tr>
+              <tr>
+                <td><strong>H2A</strong></td>
+                <td><strong>Compliance exceptions significantly erode order-level Gross Profit Margin %</strong><br><span style="font-size:11.5px; color:#64748b;">Welch Two-Sample t-test + Cohen's d</span></td>
+                <td><code>Welch t = 6.5026</code><br><span style="font-size:11px; color:#64748b;">(df=228.9)</span></td>
+                <td><strong style="color:var(--teal);">< 0.0001</strong></td>
+                <td>Diff = +3.47 pp (Cohen d = 0.672)</td>
+                <td><span class="badge badge-green">REJECT H0</span></td>
+              </tr>
+              <tr>
+                <td><strong>H2B</strong></td>
+                <td><strong>Compliance exceptions extend end-to-end transit lead times</strong><br><span style="font-size:11.5px; color:#64748b;">Welch Two-Sample t-test + Cohen's d</span></td>
+                <td><code>Welch t = 11.185</code><br><span style="font-size:11px; color:#64748b;">(df=260.6)</span></td>
+                <td><strong style="color:var(--teal);">< 0.0001</strong></td>
+                <td>Diff = +8.95 days (Cohen d = 0.881)</td>
+                <td><span class="badge badge-green">REJECT H0</span></td>
+              </tr>
+              <tr>
+                <td><strong>H3</strong></td>
+                <td><strong>Air Cargo trades significant Gross Margin % for speed vs Sea Freight</strong><br><span style="font-size:11.5px; color:#64748b;">Welch Two-Sample t-test + Cohen's d</span></td>
+                <td><code>Welch t = 7.9031</code><br><span style="font-size:11px; color:#64748b;">(df=312.1)</span></td>
+                <td><strong style="color:var(--teal);">< 0.0001</strong></td>
+                <td>Diff = +3.10 pp (Cohen d = 0.598)</td>
+                <td><span class="badge badge-green">REJECT H0</span></td>
+              </tr>
+              <tr>
+                <td><strong>H4A</strong></td>
+                <td><strong>Mean Gross Profit Margin % differs across the 5 Product Categories</strong><br><span style="font-size:11.5px; color:#64748b;">One-Way ANOVA F-test + Eta-Squared</span></td>
+                <td><code>F-stat = 24.5869</code><br><span style="font-size:11px; color:#64748b;">(df=(4, 1245))</span></td>
+                <td><strong style="color:var(--teal);">< 0.0001</strong></td>
+                <td>Eta^2 = 0.0732</td>
+                <td><span class="badge badge-green">REJECT H0</span></td>
+              </tr>
+              <tr>
+                <td><strong>H4B</strong></td>
+                <td><strong>Compliance exception probability is dependent on Product Category</strong><br><span style="font-size:11.5px; color:#64748b;">Pearson Chi-Square Test (5x2) + Cramer's V</span></td>
+                <td><code>Chi2 = 37.1409</code><br><span style="font-size:11px; color:#64748b;">(df=4)</span></td>
+                <td><strong style="color:var(--teal);">< 0.0001</strong></td>
+                <td>Cramer V = 0.172</td>
+                <td><span class="badge badge-green">REJECT H0</span></td>
+              </tr>
+              <tr>
+                <td><strong>H5</strong></td>
+                <td><strong>FX Spot Rate Drift % linearly correlates with realized order Gross Margin %</strong><br><span style="font-size:11.5px; color:#64748b;">Pearson Product-Moment Correlation (r)</span></td>
+                <td><code>Pearson r = 0.2431</code><br><span style="font-size:11px; color:#64748b;">(n=1250)</span></td>
+                <td><strong style="color:var(--teal);">< 0.0001</strong></td>
+                <td>R^2 = 5.91% variance explained</td>
+                <td><span class="badge badge-green">REJECT H0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Predictive Modeling & Odds Ratios -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; margin-bottom: 24px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Pillar 4A: Compliance Risk Classifier — Feature Odds Ratios</div>
+              <div class="card-subtitle">L2 Logistic Regression · Test ROC-AUC = 0.7137 · 5-Fold CV AUC = 0.6393 ± 0.0562</div>
+            </div>
+          </div>
+          <canvas id="ddOddsChart" height="220"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Pillar 4B: Predictive Validation &amp; What-If Simulation</div>
+              <div class="card-subtitle">Stratified 80/20 Holdout (n_train=999, n_test=251) + OLS Gross Margin Regression</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px;">
+            <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+              <div style="font-size:11px; color:#64748b; font-weight:700; text-transform:uppercase;">Compliance Classifier</div>
+              <div style="font-size:18px; font-weight:800; color:var(--primary); margin:4px 0;">ROC-AUC: 0.7137</div>
+              <div style="font-size:12px;">Accuracy: <strong>74.5%</strong> · Recall: <strong>65.0%</strong><br>Confusion: TP=26, TN=161, FP=50, FN=14</div>
+            </div>
+            <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+              <div style="font-size:11px; color:#64748b; font-weight:700; text-transform:uppercase;">Gross Margin OLS Model</div>
+              <div style="font-size:18px; font-weight:800; color:var(--teal); margin:4px 0;">R²: 0.3109 (Adj 0.2881)</div>
+              <div style="font-size:12px;">RMSE: <strong>4.253 pp</strong> · MAE: <strong>3.058 pp</strong><br>Compliance Penalty: <strong>-3.57 pp</strong></div>
+            </div>
+          </div>
+          <div style="margin-top:16px; background:#f0fdfa; border-left:4px solid var(--teal); padding:14px; border-radius:0 8px 8px 0;">
+            <div style="font-weight:700; color:var(--primary); font-size:14px;">Prescriptive Simulation: 50% Compliance Exception Reduction</div>
+            <div style="font-size:13px; color:#334155; margin-top:4px;">
+              Automating pre-dispatch license &amp; HS-code checks across the 198 flagged shipments to cut exceptions by 50% yields:<br>
+              <strong style="color:#10b981; font-size:15px;">+₹4,935,493.73 (+₹49.35 Lakh) Gross Profit Recovery</strong> &amp; <strong>754 Transit Days Saved</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section id="tab-brief" class="tab-content">
       <div class="card" style="margin-bottom: 24px;">
         <div class="card-header">
           <div>
@@ -1115,7 +1464,7 @@ ORDER BY flag_count DESC;</pre>
         <div class="card-header">
           <div>
             <div class="card-title">TradeSight Capstone: 5-Milestone Execution Roadmap</div>
-            <div class="card-subtitle">3-Month Project Plan · 1 Approved (20% Complete)</div>
+            <div class="card-subtitle">3-Month Project Plan · Weeks 1 & 3 Approved · Week 6 Deep-Dive Complete</div>
           </div>
         </div>
 
@@ -1134,7 +1483,7 @@ ORDER BY flag_count DESC;</pre>
           <div style="border-left: 4px solid var(--teal); padding: 14px 18px; background: #fff; border-radius: 0 8px 8px 0; border: 1px solid var(--border); border-left-width: 4px; border-left-color: var(--teal);">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <strong>Milestone 2: Checkpoint 2 — Data Cleaning, Transformation & EDA (Weeks 2–4)</strong>
-              <span class="badge badge-blue">Next Milestone · 40%</span>
+              <span class="badge badge-green">Approved · Week 3</span>
             </div>
             <div style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">
               Automated data cleaning pipelines, feature engineering (transit variance, FX percentage drift, landed cost models), statistical outlier detection, and comprehensive bivariate EDA.
@@ -1144,7 +1493,7 @@ ORDER BY flag_count DESC;</pre>
           <div style="border-left: 4px solid #cbd5e1; padding: 14px 18px; background: #fff; border-radius: 0 8px 8px 0; border: 1px solid var(--border); border-left-width: 4px;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <strong>Milestone 3: Checkpoint 3 — SQL Metrics Modeling & Client Profitability (Weeks 5–7)</strong>
-              <span class="badge badge-gray">Pending · 60%</span>
+              <span class="badge badge-green">Week 6 Complete · Ready</span>
             </div>
             <div style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">
               Advanced SQL views, multi-currency conversion views, client credit limit exposure metrics, and forward-contract FX hedging simulations.
@@ -1326,6 +1675,94 @@ ORDER BY flag_count DESC;</pre>
 
       // Render Clients Table
       renderClients(clientStats);
+
+      // 6. Week 6 Deep-Dive Charts
+      if (document.getElementById('ddClusterChart')) {
+        new Chart(document.getElementById('ddClusterChart'), {
+          type: 'bar',
+          data: {
+            labels: ["Core Volume Steady Anchors", "Core High-Value Champions", "High-Margin Compliance-Friction", "Cooling / High-Recency Accounts"],
+            datasets: [
+              {
+                label: 'Total Gross Profit (₹ Cr)',
+                data: [20.55, 13.85, 10.63, 4.44],
+                backgroundColor: '#007f86',
+                yAxisID: 'y'
+              },
+              {
+                label: 'Avg Compliance Exception %',
+                data: [14.51, 15.76, 20.38, 10.99],
+                type: 'line',
+                borderColor: '#ef4444',
+                backgroundColor: '#ef4444',
+                tension: 0.25,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: { type: 'linear', position: 'left', title: { display: true, text: 'Profit (₹ Cr)' } },
+              y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Exception Rate %' } }
+            }
+          }
+        });
+      }
+
+      if (document.getElementById('ddCohortChart')) {
+        new Chart(document.getElementById('ddCohortChart'), {
+          type: 'bar',
+          data: {
+            labels: ["2021", "2022", "2023", "2024"],
+            datasets: [
+              {
+                label: 'Revenue / Client (₹ Cr)',
+                data: [3.43, 4.09, 3.97, 2.39],
+                backgroundColor: '#0d2b33',
+                yAxisID: 'y'
+              },
+              {
+                label: 'Q4 vs Q1 NRR (%)',
+                data: [144.8, 182.3, 107.3, 106.4],
+                type: 'line',
+                borderColor: '#9abf00',
+                backgroundColor: '#9abf00',
+                borderWidth: 3,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: { type: 'linear', position: 'left', beginAtZero: true, title: { display: true, text: 'Rev/Client (₹ Cr)' } },
+              y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'NRR %' } }
+            }
+          }
+        });
+      }
+
+      if (document.getElementById('ddOddsChart')) {
+        new Chart(document.getElementById('ddOddsChart'), {
+          type: 'bar',
+          data: {
+            labels: ["requires_special_license", "cat_specialty_chemicals", "mode_sea_freight", "country_uk", "pay_letter_of_credit", "log_order_value", "reliability_scaled"],
+            datasets: [{
+              label: 'Compliance Exception Odds Ratio (x)',
+              data: [2.465, 1.578, 1.487, 1.342, 1.263, 1.242, 1.079],
+              backgroundColor: ["#ef4444", "#ef4444", "#ef4444", "#ef4444", "#ef4444", "#ef4444", "#007f86"]
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { x: { beginAtZero: true, title: { display: true, text: 'Odds Ratio (>1.0 = Increases Hold Risk)' } } }
+          }
+        });
+      }
+
     });
 
     // Client Rendering & Filtering

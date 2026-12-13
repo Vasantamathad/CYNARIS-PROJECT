@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TradeSight Week 6 Deep-Dive Analysis Report</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; max-width: 1020px; margin: 32px auto; padding: 0 24px; line-height: 1.55; }
+  .banner { background: linear-gradient(135deg, #0d2b33 0%, #007f86 100%); color: #fff; padding: 28px 32px; border-radius: 10px; margin-bottom: 24px; }
+  .banner h1 { margin: 0 0 8px 0; font-size: 24px; }
+  .banner p { margin: 2px 0; font-size: 13px; color: #cbd5e1; }
+  h2 { color: #0d2b33; border-bottom: 2px solid #007f86; padding-bottom: 6px; margin-top: 28px; font-size: 18px; }
+  h3 { color: #007f86; margin-top: 18px; font-size: 15px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 24px; }
+  .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-top: 4px solid #007f86; border-radius: 6px; padding: 14px; }
+  .kpi .lbl { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 700; }
+  .kpi .val { font-size: 20px; font-weight: 800; color: #0d2b33; margin: 4px 0; }
+  .kpi .sub { font-size: 11px; color: #475569; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 12px; }
+  th { background: #0d2b33; color: #fff; text-align: left; padding: 8px 10px; }
+  td { border-bottom: 1px solid #e2e8f0; padding: 7px 10px; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { background: #f0fdfa; border-left: 4px solid #007f86; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; font-size: 13px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; background: #dcfce7; color: #166534; }
+  @media print { body { margin: 0; padding: 12px; } .banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; } th { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <h1>TradeSight Export Analytics — Week 6 Deep-Dive Analysis Report</h1>
+    <p><strong>Candidate:</strong> Vasanta Mathad · Data Analyst Intern Capstone · Client: TradeSight Global Export Management Ltd. (Chennai)</p>
+    <p><strong>Scope:</strong> 1,250 Export Orders · 50 B2B Clients · 12 Countries (Jan 2025 – Feb 2026) · <strong>Repo:</strong> github.com/Vasantamathad/CYNARIS-PROJECT</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">K-Means Segmentation</div><div class="val">k = 4 Clusters</div><div class="sub">Silhouette = 0.263 · 7 Champions = 28% Profit</div></div>
+    <div class="kpi"><div class="lbl">Cohort Expansion</div><div class="val">182.3% NRR</div><div class="sub">2022 Vintage Peak · 2024 Friction = 18.33% Exc</div></div>
+    <div class="kpi"><div class="lbl">Special License Odds</div><div class="val">2.94x Risk</div><div class="sub">Chi2 = 48.78, p &lt; 0.0001 (27.1% vs 11.2%)</div></div>
+    <div class="kpi"><div class="lbl">ML Profit Recovery</div><div class="val">+₹49.35 Lakh</div><div class="sub">ROC-AUC 0.714 · 754 Transit Days Saved</div></div>
+  </div>
+
+  <h2>1. Methodology & Explicit Assumptions</h2>
+  <ul>
+    <li><strong>Segmentation:</strong> RFM Quintiles (1–5) + Standardized K-Means++ Clustering ($k=4$ selected via Elbow & Silhouette across $k=2..6$) using snapshot date <code>2026-02-28</code>.</li>
+    <li><strong>Cohorts:</strong> Client onboarding vintages (2021–2024) evaluated across Q1 2025–Q1 2026; NRR compares full quarters <code>2025-Q4</code> vs <code>2025-Q1</code> (since <code>2026-Q1</code> contains 2 months).</li>
+    <li><strong>Statistical Testing:</strong> Two-sided Welch's $t$-tests (unequal variance robust), Pearson $\chi^2$, One-Way ANOVA $F$-test, and Pearson $r$ at $\alpha = 0.05$.</li>
+    <li><strong>Predictive Modeling:</strong> Zero-leakage stratified 80/20 split & 5-fold CV; Class-balanced L2 Logistic Regression (Compliance Risk) + OLS Regression (Gross Margin %).</li>
+  </ul>
+
+  <h2>2. Client Segmentation (RFM + K-Means, k=4)</h2>
+  <table>
+    <thead><tr><th>Segment Persona</th><th>Clients</th><th>Recency</th><th>Avg Orders</th><th>Total Profit (INR)</th><th>Margin %</th><th>Exc Rate %</th><th>OTD %</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cluster B: Core Volume Steady Anchors</strong></td><td>23</td><td>12.2d</td><td>24.4</td><td>₹205,494,396.37</td><td>27.49%</td><td>14.51%</td><td>34.1%</td></tr><tr><td><strong>Cluster A: Core High-Value Champions</strong></td><td>7</td><td>4.9d</td><td>35.3</td><td>₹138,515,714.75</td><td>29.27%</td><td>15.76%</td><td>36.1%</td></tr><tr><td><strong>Cluster C: High-Margin Compliance-Friction</strong></td><td>13</td><td>9.0d</td><td>22.5</td><td>₹106,341,033.14</td><td>30.79%</td><td>20.38%</td><td>29.9%</td></tr><tr><td><strong>Cluster D: Cooling / High-Recency Accounts</strong></td><td>7</td><td>56.0d</td><td>21.1</td><td>₹44,379,743.48</td><td>29.47%</td><td>10.99%</td><td>31.2%</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Cohort Analysis (Onboarding Vintages 2021–2024)</h2>
+  <table>
+    <thead><tr><th>Vintage</th><th>Clients</th><th>Orders</th><th>Rev / Client</th><th>Profit / Client</th><th>Margin %</th><th>Exc Rate %</th><th>25-Q1 Active</th><th>25-Q4 Active</th><th>Q4/Q1 NRR</th></tr></thead>
+    <tbody>
+      <tr><td><strong>2021</strong></td><td>16</td><td>421</td><td>₹3.43 Cr</td><td>₹0.99 Cr</td><td>28.91%</td><td>14.73%</td><td>100.0%</td><td>100.0%</td><td><strong>144.8%</strong></td></tr><tr><td><strong>2022</strong></td><td>11</td><td>284</td><td>₹4.09 Cr</td><td>₹1.17 Cr</td><td>28.55%</td><td>14.08%</td><td>100.0%</td><td>100.0%</td><td><strong>182.3%</strong></td></tr><tr><td><strong>2023</strong></td><td>11</td><td>294</td><td>₹3.97 Cr</td><td>₹1.13 Cr</td><td>28.40%</td><td>17.01%</td><td>100.0%</td><td>100.0%</td><td><strong>107.3%</strong></td></tr><tr><td><strong>2024</strong></td><td>12</td><td>251</td><td>₹2.39 Cr</td><td>₹0.69 Cr</td><td>28.96%</td><td>18.33%</td><td>91.7%</td><td>100.0%</td><td><strong>106.4%</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Statistical Hypothesis Testing Summary (All 7 Tests Significant at p &lt; 0.0001)</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Hypothesis & Method</th><th>Statistic</th><th>p-Value</th><th>Effect Size</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td><strong>H1</strong></td><td><strong>Products requiring special export licenses exhibit higher compliance exception rates</strong><br><span style='color:#64748b'>Pearson Chi-Square Test of Independence (2x2) + Odds Ratio</span></td><td>Chi2 = 48.7782 (df=1)</td><td><strong>< 0.0001</strong></td><td>OR = 2.94x (Cramer V = 0.198)</td><td><span class='pill'>REJECT H0</span></td></tr><tr><td><strong>H2A</strong></td><td><strong>Compliance exceptions significantly erode order-level Gross Profit Margin %</strong><br><span style='color:#64748b'>Welch Two-Sample t-test + Cohen's d</span></td><td>Welch t = 6.5026 (df=228.9)</td><td><strong>< 0.0001</strong></td><td>Diff = +3.47 pp (Cohen d = 0.672)</td><td><span class='pill'>REJECT H0</span></td></tr><tr><td><strong>H2B</strong></td><td><strong>Compliance exceptions extend end-to-end transit lead times</strong><br><span style='color:#64748b'>Welch Two-Sample t-test + Cohen's d</span></td><td>Welch t = 11.185 (df=260.6)</td><td><strong>< 0.0001</strong></td><td>Diff = +8.95 days (Cohen d = 0.881)</td><td><span class='pill'>REJECT H0</span></td></tr><tr><td><strong>H3</strong></td><td><strong>Air Cargo trades significant Gross Margin % for speed vs Sea Freight</strong><br><span style='color:#64748b'>Welch Two-Sample t-test + Cohen's d</span></td><td>Welch t = 7.9031 (df=312.1)</td><td><strong>< 0.0001</strong></td><td>Diff = +3.10 pp (Cohen d = 0.598)</td><td><span class='pill'>REJECT H0</span></td></tr><tr><td><strong>H4A</strong></td><td><strong>Mean Gross Profit Margin % differs across the 5 Product Categories</strong><br><span style='color:#64748b'>One-Way ANOVA F-test + Eta-Squared</span></td><td>F-stat = 24.5869 (df=(4, 1245))</td><td><strong>< 0.0001</strong></td><td>Eta^2 = 0.0732</td><td><span class='pill'>REJECT H0</span></td></tr><tr><td><strong>H4B</strong></td><td><strong>Compliance exception probability is dependent on Product Category</strong><br><span style='color:#64748b'>Pearson Chi-Square Test (5x2) + Cramer's V</span></td><td>Chi2 = 37.1409 (df=4)</td><td><strong>< 0.0001</strong></td><td>Cramer V = 0.172</td><td><span class='pill'>REJECT H0</span></td></tr><tr><td><strong>H5</strong></td><td><strong>FX Spot Rate Drift % linearly correlates with realized order Gross Margin %</strong><br><span style='color:#64748b'>Pearson Product-Moment Correlation (r)</span></td><td>Pearson r = 0.2431 (n=1250)</td><td><strong>< 0.0001</strong></td><td>R^2 = 5.91% variance explained</td><td><span class='pill'>REJECT H0</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Predictive Modeling & Prescriptive Simulation</h2>
+  <div class="callout">
+    <strong>Compliance Risk Classifier (L2 Logistic Regression):</strong> Holdout ROC-AUC = <strong>0.7137</strong> (5-Fold CV = 0.6393 ± 0.0562) · Recall = <strong>65.0%</strong> · Top Odds Ratios: <code>requires_special_license</code> (<strong>2.465x</strong>), <code>Specialty Chemicals</code> (<strong>1.578x</strong>), <code>Sea Freight</code> (<strong>1.487x</strong>).<br>
+    <strong>Gross Margin Regression (OLS):</strong> Holdout $R^2$ = <strong>0.3109</strong> (RMSE = 4.253 pp) · Compliance Hold Margin Penalty = <strong>-3.5745 pp</strong>.<br>
+    <strong>What-If Prescriptive Impact (50% Compliance Reduction):</strong> Recovers <strong>+₹4,935,493.73 (+₹49.35 Lakh)</strong> in gross profit and saves <strong>754 transit days</strong>.
+  </div>
+</body>
+</html>

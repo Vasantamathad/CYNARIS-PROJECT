@@ -1,0 +1,13 @@
+model_name,metric_name,metric_value
+Compliance Risk Classifier (L2 Logistic),Test ROC-AUC,0.7137
+Compliance Risk Classifier (L2 Logistic),5-Fold CV ROC-AUC,0.6393 +/- 0.0562
+Compliance Risk Classifier (L2 Logistic),Test Accuracy %,74.5
+Compliance Risk Classifier (L2 Logistic),Test Recall %,65.0
+Compliance Risk Classifier (L2 Logistic),Test Precision %,34.21
+Compliance Risk Classifier (L2 Logistic),Test F1-Score,0.4483
+Gross Margin Predictor (OLS Regression),Test R-Squared,0.3109
+Gross Margin Predictor (OLS Regression),Test Adjusted R-Squared,0.2881
+Gross Margin Predictor (OLS Regression),Test RMSE (pp),4.253
+Gross Margin Predictor (OLS Regression),Test MAE (pp),3.058
+What-If 50% Compliance Reduction,Estimated Profit Recovery (INR),4935493.73
+What-If 50% Compliance Reduction,Estimated Transit Days Saved,754.5

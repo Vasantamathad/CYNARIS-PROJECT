@@ -1,0 +1,752 @@
+{
+  "generated_at": "2026-12-13T12:22:19.089035",
+  "milestone": "Week 6 - Deep-Dive Analysis",
+  "segmentation": {
+    "clusters": [
+      {
+        "raw_id": 3,
+        "count": 23,
+        "avg_recency": 12.217391304347826,
+        "avg_freq": 24.434782608695652,
+        "avg_profit": 8934538.972608695,
+        "total_profit": 205494396.37,
+        "total_revenue": 750060585.0500001,
+        "avg_margin": 27.4904687544948,
+        "avg_exc_rate": 14.514033716203055,
+        "avg_otd": 34.067791547700864,
+        "segment_name": "Cluster B: Core Volume Steady Anchors"
+      },
+      {
+        "raw_id": 0,
+        "count": 7,
+        "avg_recency": 4.857142857142857,
+        "avg_freq": 35.285714285714285,
+        "avg_profit": 19787959.25,
+        "total_profit": 138515714.75,
+        "total_revenue": 475257464.90000004,
+        "avg_margin": 29.272897737626646,
+        "avg_exc_rate": 15.75874178893455,
+        "avg_otd": 36.099839532176276,
+        "segment_name": "Cluster A: Core High-Value Champions"
+      },
+      {
+        "raw_id": 1,
+        "count": 13,
+        "avg_recency": 9,
+        "avg_freq": 22.53846153846154,
+        "avg_profit": 8180079.472307692,
+        "total_profit": 106341033.14000002,
+        "total_revenue": 348167461.50999993,
+        "avg_margin": 30.785939975112555,
+        "avg_exc_rate": 20.37691954625593,
+        "avg_otd": 29.862928706178135,
+        "segment_name": "Cluster C: High-Margin Compliance-Friction"
+      },
+      {
+        "raw_id": 2,
+        "count": 7,
+        "avg_recency": 56,
+        "avg_freq": 21.142857142857142,
+        "avg_profit": 6339963.354285714,
+        "total_profit": 44379743.480000004,
+        "total_revenue": 150654982.23,
+        "avg_margin": 29.46512740003792,
+        "avg_exc_rate": 10.991413306951966,
+        "avg_otd": 31.20451962227503,
+        "segment_name": "Cluster D: Cooling / High-Recency Accounts"
+      }
+    ],
+    "elbow_silhouette": {
+      "2": {
+        "inertia": 184.71,
+        "silhouette": 0.226
+      },
+      "3": {
+        "inertia": 146.41,
+        "silhouette": 0.238
+      },
+      "4": {
+        "inertia": 115.49,
+        "silhouette": 0.263
+      },
+      "5": {
+        "inertia": 94.52,
+        "silhouette": 0.259
+      },
+      "6": {
+        "inertia": 83.98,
+        "silhouette": 0.267
+      }
+    },
+    "selected_k": 4,
+    "selected_silhouette": 0.263,
+    "tier_comparison": [
+      {
+        "client_tier": "Tier 1 - Strategic",
+        "clients": 16,
+        "avg_profit_inr": 8715334.49,
+        "total_profit_inr": 139445351.87,
+        "avg_exc_rate_pct": 17.96
+      },
+      {
+        "client_tier": "Tier 2 - Enterprise",
+        "clients": 14,
+        "avg_profit_inr": 11520062.27,
+        "total_profit_inr": 161280871.72,
+        "avg_exc_rate_pct": 12.88
+      },
+      {
+        "client_tier": "Tier 3 - Mid-Market",
+        "clients": 10,
+        "avg_profit_inr": 7385061.87,
+        "total_profit_inr": 73850618.74,
+        "avg_exc_rate_pct": 18.24
+      },
+      {
+        "client_tier": "Tier 4 - Growth",
+        "clients": 10,
+        "avg_profit_inr": 12015404.54,
+        "total_profit_inr": 120154045.41,
+        "avg_exc_rate_pct": 13.59
+      }
+    ]
+  },
+  "top_clients_sample": [
+    {
+      "customer_id": "CUST-1018",
+      "company_name": "Aussie Bulk Distributors",
+      "country": "Japan",
+      "region": "Asia-Pacific",
+      "client_tier": "Tier 4 - Growth",
+      "onboarding_year": 2023,
+      "recency_days": 3,
+      "frequency": 41,
+      "revenue_inr": 90619121.08000001,
+      "monetary_profit_inr": 25738223.579999994,
+      "margin_pct": 28.402640936318374,
+      "exception_count": 6,
+      "exception_rate_pct": 14.634146341463413,
+      "otd_pct": 36.58536585365854,
+      "fx_net_inr": 490660.34,
+      "reliability_score_pct": 99.4,
+      "r_score": 4,
+      "f_score": 5,
+      "m_score": 5,
+      "rfm_composite": 4.67,
+      "cluster_id": 0,
+      "segment_name": "Cluster A: Core High-Value Champions"
+    },
+    {
+      "customer_id": "CUST-1048",
+      "company_name": "Sharjah Trading House",
+      "country": "South Africa",
+      "region": "Africa",
+      "client_tier": "Tier 2 - Enterprise",
+      "onboarding_year": 2022,
+      "recency_days": 1,
+      "frequency": 36,
+      "revenue_inr": 80255994.49999999,
+      "monetary_profit_inr": 23313473.69,
+      "margin_pct": 29.048887669070012,
+      "exception_count": 6,
+      "exception_rate_pct": 16.666666666666664,
+      "otd_pct": 33.33333333333333,
+      "fx_net_inr": 254004.24,
+      "reliability_score_pct": 97.6,
+      "r_score": 5,
+      "f_score": 5,
+      "m_score": 5,
+      "rfm_composite": 5.0,
+      "cluster_id": 0,
+      "segment_name": "Cluster A: Core High-Value Champions"
+    },
+    {
+      "customer_id": "CUST-1032",
+      "company_name": "Lyon Precision Tools",
+      "country": "Netherlands",
+      "region": "Europe",
+      "client_tier": "Tier 4 - Growth",
+      "onboarding_year": 2021,
+      "recency_days": 6,
+      "frequency": 37,
+      "revenue_inr": 78327661.50000003,
+      "monetary_profit_inr": 22770736.59,
+      "margin_pct": 29.071130369441693,
+      "exception_count": 8,
+      "exception_rate_pct": 21.62162162162162,
+      "otd_pct": 24.324324324324326,
+      "fx_net_inr": 388274.56,
+      "reliability_score_pct": 89.2,
+      "r_score": 4,
+      "f_score": 5,
+      "m_score": 5,
+      "rfm_composite": 4.67,
+      "cluster_id": 0,
+      "segment_name": "Cluster A: Core High-Value Champions"
+    },
+    {
+      "customer_id": "CUST-1029",
+      "company_name": "Gold Coast Merchants",
+      "country": "Singapore",
+      "region": "Asia-Pacific",
+      "client_tier": "Tier 1 - Strategic",
+      "onboarding_year": 2021,
+      "recency_days": 2,
+      "frequency": 37,
+      "revenue_inr": 71542429.91,
+      "monetary_profit_inr": 21000846.75,
+      "margin_pct": 29.354393995869245,
+      "exception_count": 5,
+      "exception_rate_pct": 13.513513513513514,
+      "otd_pct": 43.24324324324324,
+      "fx_net_inr": 92674.45,
+      "reliability_score_pct": 86,
+      "r_score": 5,
+      "f_score": 5,
+      "m_score": 5,
+      "rfm_composite": 5.0,
+      "cluster_id": 0,
+      "segment_name": "Cluster A: Core High-Value Champions"
+    },
+    {
+      "customer_id": "CUST-1026",
+      "company_name": "Emirates Trade Network",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "client_tier": "Tier 4 - Growth",
+      "onboarding_year": 2022,
+      "recency_days": 4,
+      "frequency": 23,
+      "revenue_inr": 56250111.940000005,
+      "monetary_profit_inr": 16568541.679999998,
+      "margin_pct": 29.45512659187785,
+      "exception_count": 4,
+      "exception_rate_pct": 17.391304347826086,
+      "otd_pct": 26.08695652173913,
+      "fx_net_inr": -467067.45999999996,
+      "reliability_score_pct": 95.2,
+      "r_score": 4,
+      "f_score": 3,
+      "m_score": 5,
+      "rfm_composite": 4.0,
+      "cluster_id": 1,
+      "segment_name": "Cluster C: High-Margin Compliance-Friction"
+    },
+    {
+      "customer_id": "CUST-1049",
+      "company_name": "East Asia Freight Logistics",
+      "country": "United States",
+      "region": "North America",
+      "client_tier": "Tier 2 - Enterprise",
+      "onboarding_year": 2023,
+      "recency_days": 9,
+      "frequency": 25,
+      "revenue_inr": 57846321.45999999,
+      "monetary_profit_inr": 15914876.09,
+      "margin_pct": 27.512339053408848,
+      "exception_count": 4,
+      "exception_rate_pct": 16.0,
+      "otd_pct": 24.0,
+      "fx_net_inr": 641790.55,
+      "reliability_score_pct": 85.6,
+      "r_score": 3,
+      "f_score": 4,
+      "m_score": 5,
+      "rfm_composite": 4.0,
+      "cluster_id": 3,
+      "segment_name": "Cluster B: Core Volume Steady Anchors"
+    },
+    {
+      "customer_id": "CUST-1005",
+      "company_name": "Pacific Rim Trade Corp",
+      "country": "Singapore",
+      "region": "Asia-Pacific",
+      "client_tier": "Tier 2 - Enterprise",
+      "onboarding_year": 2021,
+      "recency_days": 4,
+      "frequency": 33,
+      "revenue_inr": 55230470.349999994,
+      "monetary_profit_inr": 15767912.7,
+      "margin_pct": 28.54930005136196,
+      "exception_count": 4,
+      "exception_rate_pct": 12.121212121212121,
+      "otd_pct": 45.45454545454545,
+      "fx_net_inr": -351614.21,
+      "reliability_score_pct": 83.6,
+      "r_score": 4,
+      "f_score": 5,
+      "m_score": 5,
+      "rfm_composite": 4.67,
+      "cluster_id": 0,
+      "segment_name": "Cluster A: Core High-Value Champions"
+    },
+    {
+      "customer_id": "CUST-1034",
+      "company_name": "Pretoria Industrial Supplies",
+      "country": "France",
+      "region": "Europe",
+      "client_tier": "Tier 2 - Enterprise",
+      "onboarding_year": 2022,
+      "recency_days": 12,
+      "frequency": 31,
+      "revenue_inr": 53060112.24000001,
+      "monetary_profit_inr": 15268628.790000001,
+      "margin_pct": 28.7760959135129,
+      "exception_count": 5,
+      "exception_rate_pct": 16.129032258064516,
+      "otd_pct": 32.25806451612903,
+      "fx_net_inr": 5668.579999999989,
+      "reliability_score_pct": 84.5,
+      "r_score": 3,
+      "f_score": 5,
+      "m_score": 5,
+      "rfm_composite": 4.33,
+      "cluster_id": 0,
+      "segment_name": "Cluster A: Core High-Value Champions"
+    },
+    {
+      "customer_id": "CUST-1008",
+      "company_name": "Vanderbilt & Sons",
+      "country": "Netherlands",
+      "region": "Europe",
+      "client_tier": "Tier 1 - Strategic",
+      "onboarding_year": 2021,
+      "recency_days": 6,
+      "frequency": 32,
+      "revenue_inr": 46221675.31999999,
+      "monetary_profit_inr": 14655892.649999997,
+      "margin_pct": 31.707835227812332,
+      "exception_count": 5,
+      "exception_rate_pct": 15.625,
+      "otd_pct": 37.5,
+      "fx_net_inr": -58759.179999999986,
+      "reliability_score_pct": 95.5,
+      "r_score": 4,
+      "f_score": 5,
+      "m_score": 5,
+      "rfm_composite": 4.67,
+      "cluster_id": 0,
+      "segment_name": "Cluster A: Core High-Value Champions"
+    },
+    {
+      "customer_id": "CUST-1043",
+      "company_name": "Marseille Cargo Ltd",
+      "country": "Australia",
+      "region": "Asia-Pacific",
+      "client_tier": "Tier 3 - Mid-Market",
+      "onboarding_year": 2023,
+      "recency_days": 19,
+      "frequency": 26,
+      "revenue_inr": 50047885.300000004,
+      "monetary_profit_inr": 14229138.3,
+      "margin_pct": 28.431048014730003,
+      "exception_count": 6,
+      "exception_rate_pct": 23.076923076923077,
+      "otd_pct": 46.15384615384615,
+      "fx_net_inr": 796829.93,
+      "reliability_score_pct": 93.7,
+      "r_score": 2,
+      "f_score": 4,
+      "m_score": 5,
+      "rfm_composite": 3.67,
+      "cluster_id": 3,
+      "segment_name": "Cluster B: Core Volume Steady Anchors"
+    }
+  ],
+  "cohort_analysis": {
+    "vintages": [
+      {
+        "cohort_year": 2021,
+        "clients": 16,
+        "total_orders": 421,
+        "orders_per_client": 26.31,
+        "revenue_inr": 549377492.03,
+        "profit_inr": 158815818.51,
+        "rev_per_client_cr": 3.43,
+        "profit_per_client_cr": 0.99,
+        "blended_margin_pct": 28.91,
+        "compliance_exception_pct": 14.73,
+        "otd_pct": 36.34,
+        "quarterly_retention_pct": {
+          "2025-Q1": 100.0,
+          "2025-Q2": 100.0,
+          "2025-Q3": 100.0,
+          "2025-Q4": 100.0,
+          "2026-Q1": 93.8
+        },
+        "quarterly_revenue_cr": {
+          "2025-Q1": 9.09,
+          "2025-Q2": 12.22,
+          "2025-Q3": 13.52,
+          "2025-Q4": 13.16,
+          "2026-Q1": 6.96
+        },
+        "q4_vs_q1_nrr_pct": 144.8
+      },
+      {
+        "cohort_year": 2022,
+        "clients": 11,
+        "total_orders": 284,
+        "orders_per_client": 25.82,
+        "revenue_inr": 450289788.25,
+        "profit_inr": 128543308.5,
+        "rev_per_client_cr": 4.09,
+        "profit_per_client_cr": 1.17,
+        "blended_margin_pct": 28.55,
+        "compliance_exception_pct": 14.08,
+        "otd_pct": 30.99,
+        "quarterly_retention_pct": {
+          "2025-Q1": 100.0,
+          "2025-Q2": 100.0,
+          "2025-Q3": 100.0,
+          "2025-Q4": 100.0,
+          "2026-Q1": 100.0
+        },
+        "quarterly_revenue_cr": {
+          "2025-Q1": 6.85,
+          "2025-Q2": 9.5,
+          "2025-Q3": 8.27,
+          "2025-Q4": 12.49,
+          "2026-Q1": 7.92
+        },
+        "q4_vs_q1_nrr_pct": 182.3
+      },
+      {
+        "cohort_year": 2023,
+        "clients": 11,
+        "total_orders": 294,
+        "orders_per_client": 26.73,
+        "revenue_inr": 437244168.13,
+        "profit_inr": 124183938.41,
+        "rev_per_client_cr": 3.97,
+        "profit_per_client_cr": 1.13,
+        "blended_margin_pct": 28.4,
+        "compliance_exception_pct": 17.01,
+        "otd_pct": 35.37,
+        "quarterly_retention_pct": {
+          "2025-Q1": 100.0,
+          "2025-Q2": 100.0,
+          "2025-Q3": 100.0,
+          "2025-Q4": 100.0,
+          "2026-Q1": 90.9
+        },
+        "quarterly_revenue_cr": {
+          "2025-Q1": 8.92,
+          "2025-Q2": 8.22,
+          "2025-Q3": 10.89,
+          "2025-Q4": 9.57,
+          "2026-Q1": 6.14
+        },
+        "q4_vs_q1_nrr_pct": 107.3
+      },
+      {
+        "cohort_year": 2024,
+        "clients": 12,
+        "total_orders": 251,
+        "orders_per_client": 20.92,
+        "revenue_inr": 287229045.28,
+        "profit_inr": 83187822.32,
+        "rev_per_client_cr": 2.39,
+        "profit_per_client_cr": 0.69,
+        "blended_margin_pct": 28.96,
+        "compliance_exception_pct": 18.33,
+        "otd_pct": 28.29,
+        "quarterly_retention_pct": {
+          "2025-Q1": 91.7,
+          "2025-Q2": 100.0,
+          "2025-Q3": 100.0,
+          "2025-Q4": 100.0,
+          "2026-Q1": 100.0
+        },
+        "quarterly_revenue_cr": {
+          "2025-Q1": 6.25,
+          "2025-Q2": 7.46,
+          "2025-Q3": 4.61,
+          "2025-Q4": 6.65,
+          "2026-Q1": 3.75
+        },
+        "q4_vs_q1_nrr_pct": 106.4
+      }
+    ],
+    "quarters": [
+      "2025-Q1",
+      "2025-Q2",
+      "2025-Q3",
+      "2025-Q4",
+      "2026-Q1"
+    ],
+    "q1_2025_baseline_clients": 49,
+    "q1_2025_cohort_retention_pct": {
+      "2025-Q1": 100.0,
+      "2025-Q2": 100.0,
+      "2025-Q3": 100.0,
+      "2025-Q4": 100.0,
+      "2026-Q1": 95.9
+    },
+    "observation_months": [
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02"
+    ]
+  },
+  "statistical_tests": [
+    {
+      "test_id": "H1",
+      "hypothesis": "Products requiring special export licenses exhibit higher compliance exception rates",
+      "method": "Pearson Chi-Square Test of Independence (2x2) + Odds Ratio",
+      "group_a": "No Special License (n=884): 11.20% flagged",
+      "group_b": "Special License Req (n=366): 27.05% flagged",
+      "statistic_name": "Chi2",
+      "statistic_value": 48.7782,
+      "df": "df=1",
+      "p_value": 2.866099549833399e-12,
+      "effect_size": "OR = 2.94x (Cramer V = 0.198)",
+      "significant_at_05": true,
+      "conclusion": "REJECT H0: Special-license goods carry 2.94x odds of compliance holds (27.05% vs 11.20%).",
+      "p_value_display": "< 0.0001"
+    },
+    {
+      "test_id": "H2A",
+      "hypothesis": "Compliance exceptions significantly erode order-level Gross Profit Margin %",
+      "method": "Welch Two-Sample t-test + Cohen's d",
+      "group_a": "Compliant (n=1052): 30.94%",
+      "group_b": "Exception Flagged (n=198): 27.47%",
+      "statistic_name": "Welch t",
+      "statistic_value": 6.5026,
+      "df": "df=228.9",
+      "p_value": 4.895801198319366e-10,
+      "effect_size": "Diff = +3.47 pp (Cohen d = 0.672)",
+      "significant_at_05": true,
+      "conclusion": "REJECT H0: Compliance exceptions erode average gross margin by 3.47 percentage points.",
+      "p_value_display": "< 0.0001"
+    },
+    {
+      "test_id": "H2B",
+      "hypothesis": "Compliance exceptions extend end-to-end transit lead times",
+      "method": "Welch Two-Sample t-test + Cohen's d",
+      "group_a": "Exception Flagged (n=185): 30.05d",
+      "group_b": "Compliant (n=999): 21.10d",
+      "statistic_name": "Welch t",
+      "statistic_value": 11.185,
+      "df": "df=260.6",
+      "p_value": 5.580022659660422e-24,
+      "effect_size": "Diff = +8.95 days (Cohen d = 0.881)",
+      "significant_at_05": true,
+      "conclusion": "REJECT H0: Flagged orders spend +8.95 additional days in transit due to customs holds.",
+      "p_value_display": "< 0.0001"
+    },
+    {
+      "test_id": "H3",
+      "hypothesis": "Air Cargo trades significant Gross Margin % for speed vs Sea Freight",
+      "method": "Welch Two-Sample t-test + Cohen's d",
+      "group_a": "Sea Freight (n=1031): 30.94% (25.8d transit)",
+      "group_b": "Air Cargo (n=219): 27.83% (7.0d transit)",
+      "statistic_name": "Welch t",
+      "statistic_value": 7.9031,
+      "df": "df=312.1",
+      "p_value": 4.713063638048121e-14,
+      "effect_size": "Diff = +3.10 pp (Cohen d = 0.598)",
+      "significant_at_05": true,
+      "conclusion": "REJECT H0: Air Cargo incurs a statistically significant 3.10 pp margin cost for an 18.8-day speed gain.",
+      "p_value_display": "< 0.0001"
+    },
+    {
+      "test_id": "H4A",
+      "hypothesis": "Mean Gross Profit Margin % differs across the 5 Product Categories",
+      "method": "One-Way ANOVA F-test + Eta-Squared",
+      "group_a": "Agri & Spices (33.04%) / Textiles (31.23%)",
+      "group_b": "Engineering (28.34%) / Pharma (29.87%) / Chem (29.75%)",
+      "statistic_name": "F-stat",
+      "statistic_value": 24.5869,
+      "df": "df=(4, 1245)",
+      "p_value": 1.2994706799380313e-19,
+      "effect_size": "Eta^2 = 0.0732",
+      "significant_at_05": true,
+      "conclusion": "REJECT H0: Category mix drives significant margin variance; Engineering trails despite highest revenue.",
+      "p_value_display": "< 0.0001"
+    },
+    {
+      "test_id": "H4B",
+      "hypothesis": "Compliance exception probability is dependent on Product Category",
+      "method": "Pearson Chi-Square Test (5x2) + Cramer's V",
+      "group_a": "Specialty Chemicals: 28.33% flagged",
+      "group_b": "Textiles (10.70%) / Agri (11.69%)",
+      "statistic_name": "Chi2",
+      "statistic_value": 37.1409,
+      "df": "df=4",
+      "p_value": 1.6848410415723162e-07,
+      "effect_size": "Cramer V = 0.172",
+      "significant_at_05": true,
+      "conclusion": "REJECT H0: Specialty Chemicals suffers nearly 2.7x higher customs exception rates than Textiles.",
+      "p_value_display": "< 0.0001"
+    },
+    {
+      "test_id": "H5",
+      "hypothesis": "FX Spot Rate Drift % linearly correlates with realized order Gross Margin %",
+      "method": "Pearson Product-Moment Correlation (r)",
+      "group_a": "Mean FX Drift: +0.036%",
+      "group_b": "Mean Gross Margin: 30.39%",
+      "statistic_name": "Pearson r",
+      "statistic_value": 0.2431,
+      "df": "n=1250",
+      "p_value": 2.8156536307849944e-18,
+      "effect_size": "R^2 = 5.91% variance explained",
+      "significant_at_05": true,
+      "conclusion": "REJECT H0: Positive FX drift significantly lifts realized margins; unhedged negative drift in EUR/SAR/SGD directly erodes profit.",
+      "p_value_display": "< 0.0001"
+    }
+  ],
+  "predictive_modeling": {
+    "classification_compliance_risk": {
+      "model_type": "L2-Regularized Logistic Regression (Class-Balanced)",
+      "train_size": 999,
+      "test_size": 251,
+      "test_roc_auc": 0.7137,
+      "cv_5fold_roc_auc_mean": 0.6393,
+      "cv_5fold_roc_auc_std": 0.0562,
+      "test_accuracy_pct": 74.5,
+      "test_precision_pct": 34.21,
+      "test_recall_pct": 65.0,
+      "test_f1_score": 0.4483,
+      "confusion_matrix": {
+        "tp": 26,
+        "tn": 161,
+        "fp": 50,
+        "fn": 14
+      },
+      "feature_odds_ratios": [
+        {
+          "feature": "requires_special_license",
+          "weight": 0.9023,
+          "odds_ratio": 2.465,
+          "direction": "Increases Risk"
+        },
+        {
+          "feature": "cat_specialty_chemicals",
+          "weight": 0.456,
+          "odds_ratio": 1.578,
+          "direction": "Increases Risk"
+        },
+        {
+          "feature": "mode_sea_freight",
+          "weight": 0.3971,
+          "odds_ratio": 1.487,
+          "direction": "Increases Risk"
+        },
+        {
+          "feature": "country_uk",
+          "weight": 0.2944,
+          "odds_ratio": 1.342,
+          "direction": "Increases Risk"
+        },
+        {
+          "feature": "pay_letter_of_credit",
+          "weight": 0.2334,
+          "odds_ratio": 1.263,
+          "direction": "Increases Risk"
+        },
+        {
+          "feature": "log_order_value",
+          "weight": 0.2166,
+          "odds_ratio": 1.242,
+          "direction": "Increases Risk"
+        },
+        {
+          "feature": "reliability_scaled",
+          "weight": 0.0759,
+          "odds_ratio": 1.079,
+          "direction": "Increases Risk"
+        },
+        {
+          "feature": "cohort_2024_new",
+          "weight": 0.0751,
+          "odds_ratio": 1.078,
+          "direction": "Increases Risk"
+        },
+        {
+          "feature": "cat_pharmaceuticals",
+          "weight": -0.0734,
+          "odds_ratio": 0.929,
+          "direction": "Reduces Risk"
+        },
+        {
+          "feature": "cat_engineering",
+          "weight": -0.0296,
+          "odds_ratio": 0.971,
+          "direction": "Reduces Risk"
+        }
+      ]
+    },
+    "regression_gross_margin": {
+      "model_type": "Multiple Linear Regression (OLS)",
+      "train_size": 999,
+      "test_size": 251,
+      "test_r2": 0.3109,
+      "test_adj_r2": 0.2881,
+      "test_rmse_pp": 4.253,
+      "test_mae_pp": 3.058,
+      "coefficients": [
+        {
+          "feature": "intercept",
+          "beta_pp": 28.5114
+        },
+        {
+          "feature": "is_compliance_exception",
+          "beta_pp": -3.5745
+        },
+        {
+          "feature": "is_air_cargo",
+          "beta_pp": -5.7927
+        },
+        {
+          "feature": "fx_drift_pct",
+          "beta_pp": 0.6238
+        },
+        {
+          "feature": "cat_agri_spices",
+          "beta_pp": 3.9219
+        },
+        {
+          "feature": "cat_textiles",
+          "beta_pp": 3.5658
+        },
+        {
+          "feature": "cat_pharmaceuticals",
+          "beta_pp": 6.7643
+        },
+        {
+          "feature": "cat_specialty_chemicals",
+          "beta_pp": 3.534
+        },
+        {
+          "feature": "requires_special_license",
+          "beta_pp": -0.101
+        }
+      ],
+      "what_if_50pct_compliance_reduction": {
+        "flagged_orders_total": 198,
+        "estimated_profit_recovery_inr": 4935493.73,
+        "estimated_transit_days_saved": 754.5
+      }
+    }
+  },
+  "methodology_and_assumptions": [
+    "Reference snapshot date fixed at 2026-02-28 (end of 14-month order observation window).",
+    "RFM and K-Means clustering standardized via z-scores across 5 dimensions (Recency, Frequency, Monetary Profit, Margin %, Compliance Exception Rate).",
+    "Cluster count k=4 selected via silhouette optimization across k=2..6 combined with business interpretability.",
+    "Statistical tests use Welch's unequal-variance t-test (robust to unequal sample sizes 198 vs 1052), Pearson Chi-Square, and One-Way ANOVA.",
+    "Predictive models strictly use stratified 80/20 holdout evaluation and 5-fold stratified cross-validation to prevent target leakage.",
+    "Linear regression margin recovery simulation assumes linearity and constant order mix when pre-shipment checks halve flagged compliance exceptions."
+  ]
+}

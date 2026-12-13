@@ -162,3 +162,20 @@ $ git log --oneline --graph --decorate
 ## 5. 🌐 Interactive BI Dashboard Deployment
 - **Local Browser Launcher:** Double-click `OPEN_DASHBOARD.bat` or open `index.html`.
 - **Live Vercel Deployment:** Configured via `vercel.json` and deployable via `DEPLOY_TO_VERCEL.bat`.
+
+
+---
+
+## 3. 🔬 Week 6: Deep-Dive Analytics (Segmentation, Cohorts, Hypothesis Testing & Predictive ML)
+
+Executed via [`deep_dive_analysis.py`](./deep_dive_analysis.py) across all 1,250 shipments and 50 client accounts:
+- 📓 **Pre-Executed Notebook:** [`tradesight_week6_deep_dive_analysis.ipynb`](./tradesight_week6_deep_dive_analysis.ipynb)
+- 📄 **Formal Deep-Dive Report:** [`WEEK6_DEEP_DIVE_ANALYSIS_REPORT.md`](./WEEK6_DEEP_DIVE_ANALYSIS_REPORT.md) | [`WEEK6_DEEP_DIVE_ANALYSIS_REPORT.pdf`](./WEEK6_DEEP_DIVE_ANALYSIS_REPORT.pdf)
+- 📊 **Deep-Dive CSV Datasets:** [`reports/client_segments.csv`](./reports/client_segments.csv), [`reports/cohort_analysis.csv`](./reports/cohort_analysis.csv), [`reports/statistical_tests.csv`](./reports/statistical_tests.csv), [`reports/predictive_model_metrics.csv`](./reports/predictive_model_metrics.csv)
+
+| Deep-Dive Pillar | Technique Applied | Key Empirical Finding |
+|---|---|---|
+| **Segmentation** | RFM Quintiles + Standardized K-Means++ (`k=4`, Silhouette `0.263`) | 7 **Core Champions** drive **₹13.85 Cr** (28% of profit); `Tier 4 - Growth` outperforms `Tier 1 - Strategic` (₹1.20 Cr vs ₹0.87 Cr profit/client). |
+| **Cohort Analysis** | Onboarding Vintages (2021–2024) + Quarterly NRR | **2022 vintage** leads maturity (₹4.09 Cr/client, **182.3% Q4/Q1 NRR**); **2024 vintage** suffers highest onboarding friction (**18.33%** exceptions). |
+| **Hypothesis Testing** | Welch's *t*-test, Chi-Square, One-Way ANOVA, Pearson *r* | Special export licenses carry **2.94x odds** of compliance holds ($\chi^2=48.78, p<0.0001$), eroding **-3.47 pp** margin and adding **+8.95 days** transit delay. |
+| **Predictive Modeling** | L2 Logistic Regression (Stratified 80/20 + 5-Fold CV) + OLS Margin Regression | Compliance Risk **Test ROC-AUC = 0.7137** (65.0% recall); cutting exceptions by 50% recovers **+₹49.35 Lakh profit** and saves **754 transit days**. |
