@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TradeSight Export Analytics - Approach Note, Risks &amp; Open Questions</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; max-width: 1020px; margin: 28px auto; padding: 0 24px; line-height: 1.5; font-size: 13px; }
+  .hdr { background: #0d2b33; color: #fff; padding: 22px 28px; border-radius: 8px; border-bottom: 4px solid #007f86; margin-bottom: 20px; }
+  .hdr h1 { margin: 0 0 6px 0; font-size: 20px; }
+  .hdr p { margin: 2px 0; color: #cbd5e1; font-size: 12px; }
+  h2 { color: #0d2b33; border-bottom: 2px solid #007f86; padding-bottom: 4px; margin-top: 24px; font-size: 16px; }
+  .card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #007f86; border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px 0; color: #0d2b33; font-size: 14px; }
+  .card p { margin: 3px 0; font-size: 12.5px; }
+  .risk { border-left-color: #ef4444; background: #fff5f5; }
+  .label { font-weight: 700; color: #0f172a; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>TradeSight Export Analytics - Approach Note, Risks &amp; Open Questions</h1>
+    <p>Candidate: Vasanta Mathad | Client: TradeSight Global Export Management Ltd. (Chennai, 45 Employees, Bootstrapped, 50 Clients across 12 Countries)</p>
+    <p>Repo: https://github.com/Vasantamathad/CYNARIS-PROJECT | Live BI: https://cynaris.vercel.app/</p>
+  </div>
+
+  <h2>Part 1: Approach Note by Deliverable (Method, Tools, Expected Output &amp; Verification)</h2>
+
+  <div class="card">
+    <h3>1. 12-Country Analysis</h3>
+    <p><span class="label">Method:</span> Join <code>fct_export_orders</code> with <code>dim_customers</code> and <code>dim_countries</code> to aggregate order counts, booked vs. realized INR revenue, gross profit, margin %, OTD%, and compliance hold rates across all 12 destination markets.</p>
+    <p><span class="label">Tools:</span> Python (<code>pipeline.py</code>, <code>analysis.py</code>), SQLite 3 (<code>vw_country_fx_summary</code>), Chart.js (<code>index.html</code>).</p>
+    <p><span class="label">Expected Output:</span> Ranked 12-country performance table and chart spanning 1,250 shipments (Japan INR 189.23M down to Canada INR 84.60M).</p>
+    <p><span class="label">How I Will Check It:</span> Enforce the 12-country whitelist check in <code>pipeline/validate.py</code> and assert summed country orders equal 1,250 and revenue equals INR 1,724,140,493.69.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. Currency Impact Computed</h3>
+    <p><span class="label">Method:</span> Compare <code>order_value_inr_booked</code> vs. <code>order_value_inr_realized</code> across all 10 currencies (USD, EUR, GBP, AED, SGD, JPY, AUD, CAD, SAR, ZAR) to quantify <code>fx_gain_loss_inr</code>, <code>fx_drift_pct</code>, and FX-to-margin correlation.</p>
+    <p><span class="label">Tools:</span> Python (<code>pipeline.py</code>, <code>deep_dive_analysis.py</code>), SQLite 3 (<code>vw_country_fx_summary</code>).</p>
+    <p><span class="label">Expected Output:</span> Net FX erosion table (-INR 1,230,050.67 total, led by EUR -INR 13.08L, SAR -INR 5.66L, SGD -INR 5.20L) and Pearson correlation proof (r = 0.2431, p &lt; 0.0001).</p>
+    <p><span class="label">How I Will Check It:</span> Assert row-level equation <code>realized - booked = fx_gain_loss_inr</code> within 0.01 INR across all 1,250 rows and verify zero non-positive FX rates.</p>
+  </div>
+
+  <div class="card">
+    <h3>3. Client Profitability Ranked</h3>
+    <p><span class="label">Method:</span> Aggregate realized revenue, COGS, freight, customs cost, gross profit, margin %, and OTD% per client across all 50 B2B accounts, plus RFM quintiles and standardized K-Means++ clustering (k=4).</p>
+    <p><span class="label">Tools:</span> Python (<code>analysis.py</code>, <code>deep_dive_analysis.py</code>), SQLite 3 (<code>vw_client_profitability_ranked</code>, <code>agg_client_segments</code>), CSV (<code>reports/client_segments.csv</code>), Chart.js Client Matrix.</p>
+    <p><span class="label">Expected Output:</span> Ranked 50-client profitability table (Aussie Bulk Distributors #1 at INR 25.74M gross profit), 4 behavioral clusters (Silhouette 0.263), and Tier 4 vs. Tier 1 misalignment findings.</p>
+    <p><span class="label">How I Will Check It:</span> Verify 50 unique client PKs, 0 orphaned FKs, and confirm total client gross profit sums exactly to INR 494,730,887.74.</p>
+  </div>
+
+  <div class="card">
+    <h3>4. Compliance Flags Working</h3>
+    <p><span class="label">Method:</span> Categorize all 6 exception root causes, measure customs cost and delay-day penalties, test significance via Chi-Square and Welch t-tests, and train an L2 Logistic Regression classifier (stratified 80/20 split and 5-fold CV).</p>
+    <p><span class="label">Tools:</span> Python (<code>pipeline.py</code>, <code>deep_dive_analysis.py</code>), SQLite 3 (<code>vw_compliance_risk_register</code>), Chart.js Compliance Tracker.</p>
+    <p><span class="label">Expected Output:</span> Register of 198 flagged orders (15.84%, 1,509 delay days, INR 4,500,074.79 customs cost), -3.47 pp margin penalty proof, and 0.7137 Test ROC-AUC risk classifier (special license OR = 2.465x).</p>
+    <p><span class="label">How I Will Check It:</span> Confirm flagged + compliant orders sum to 1,250, evaluate test recall (65.0%) on n=251 holdout orders, and audit features against target leakage.</p>
+  </div>
+
+  <div class="card">
+    <h3>5. C-Suite BI Dashboard with 8+ KPIs</h3>
+    <p><span class="label">Method:</span> Deliver an interactive multi-tab executive dashboard consolidating 8+ core KPIs, country/category charts, client drill-downs, ETL architecture, and Week 6 deep-dive ML visuals.</p>
+    <p><span class="label">Tools:</span> HTML5, CSS3, JavaScript, Chart.js (<code>index.html</code>), Vercel hosting (<code>https://cynaris.vercel.app/</code>).</p>
+    <p><span class="label">Expected Output:</span> Live production BI application tracking 10+ KPIs with interactive search, tier filters, and downloadable/printable views.</p>
+    <p><span class="label">How I Will Check It:</span> Probe live Vercel routes for HTTP 200 and cross-validate all embedded chart/table values against SQLite aggregates and JSON reports.</p>
+  </div>
+
+  <div class="card">
+    <h3>6. Auto-Report Emailed Weekly</h3>
+    <p><span class="label">Method:</span> Query <code>tradesight.db</code> weekly for compliance exception rollups and top 15 high-delay consignments, format plain-text and HTML digests, and dispatch via TLS SMTP on a recurring schedule.</p>
+    <p><span class="label">Tools:</span> Python (<code>weekly_compliance_report.py</code> with <code>sqlite3</code> and <code>smtplib</code>), <code>reports/weekly_compliance_digest.txt/.html</code>, Windows Task Scheduler or cron.</p>
+    <p><span class="label">Expected Output:</span> Automated weekly compliance alert email summarizing 198 flagged consignments and urgent customs holds.</p>
+    <p><span class="label">How I Will Check It:</span> Run dry-run generation (exit code 0) matching SQL counts, then validate live <code>--send</code> test email delivery before enabling cron.</p>
+  </div>
+
+  <h2>Part 2: Engagement Risks &amp; Open Questions (Specific to TradeSight)</h2>
+
+  <div class="card risk">
+    <h3>1. Open In-Transit Orders Distorting OTD% (Data Quality Risk)</h3>
+    <p>66 of 1,250 orders (5.28%) remain In Transit with null <code>actual_delivery_date</code>/<code>transit_days</code>, shifting OTD from 35.14% (delivered) to 33.28% (all rows).</p>
+    <p><span class="label">Mitigation / Owner:</span> Filter SLA calculations to delivered rows in SQL views and confirm official OTD convention with the <strong>Head of Global Logistics &amp; Operations</strong>.</p>
+  </div>
+
+  <div class="card risk">
+    <h3>2. Unhedged FX Margin Erosion for a Bootstrapped Firm (Financial Risk)</h3>
+    <p>TradeSight absorbed -INR 1,230,050.67 net FX erosion across 10 currencies, concentrated in EUR (-INR 13.08L), SAR (-INR 5.66L), and SGD (-INR 5.20L), directly compressing margins (r = 0.2431, p &lt; 0.0001).</p>
+    <p><span class="label">Mitigation / Owner:</span> Highlight high-drift corridors in the BI dashboard and consult the <strong>Chief Financial Officer (CFO)</strong> on forward-contract hedging thresholds.</p>
+  </div>
+
+  <div class="card risk">
+    <h3>3. Leading-Zero HS Tariff Code Truncation (Compliance Risk)</h3>
+    <p>Agri &amp; Spice HS codes start with zero (e.g., 09041130, 09103020) and corrupt into invalid integers in Excel workflows, fueling HS Code Discrepancy holds (37 cases).</p>
+    <p><span class="label">Mitigation / Owner:</span> Enforce <code>VARCHAR</code> text typing across ETL/SQL and verify customs broker EDI formatting with the <strong>Chief Compliance Officer</strong>.</p>
+  </div>
+
+  <div class="card risk">
+    <h3>4. Misaligned CRM Tiering &amp; Cooling Accounts Across 50 Clients (Commercial Risk)</h3>
+    <p><code>Tier 4 - Growth</code> averages INR 1.20 Cr profit/client vs. <code>Tier 1 - Strategic</code> at INR 0.87 Cr, while 7 Cooling accounts have been inactive for 56.0 days.</p>
+    <p><span class="label">Mitigation / Owner:</span> Review Cluster A Champions and Cluster D Cooling accounts with the <strong>Head of Sales / Account Management</strong> for re-tiering and win-back outreach.</p>
+  </div>
+
+  <div class="card risk">
+    <h3>5. Special-License &amp; 2024 Cohort Compliance Bottlenecks (Operational Risk)</h3>
+    <p>Special-license goods face 2.94x higher hold odds (27.05% vs 11.20%), costing -3.47 pp margin and +8.95 transit days; 2024-onboarded clients average 18.33% exceptions.</p>
+    <p><span class="label">Mitigation / Owner:</span> Gate high-risk shipments using the L2 Logistic classifier before port dispatch and ask the <strong>Chief Compliance Officer</strong> to audit 2024 onboarding KYC checklists.</p>
+  </div>
+
+  <div class="card risk">
+    <h3>6. Open Question: Power BI Licensing &amp; SMTP Relay for Bootstrapped Team (Infrastructure)</h3>
+    <p>A 45-employee bootstrapped firm may lack Power BI Pro seats or a configured corporate SMTP relay for weekly email automation.</p>
+    <p><span class="label">Mitigation / Owner:</span> Confirm with the <strong>CEO and IT Lead</strong> whether the live Vercel BI app suffices or if a local <code>.pbix</code> export is needed, and collect authorized SMTP credentials + recipient list.</p>
+  </div>
+
+  <div class="card risk">
+    <h3>7. Open Question: Data Pack Filename Reconciliation (p134_* vs. da_*)</h3>
+    <p>Task briefs cite <code>p134_shipments.csv</code>, <code>p134_fx_rates.csv</code>, and <code>p134_clients.csv</code>, whereas provided files are <code>da_b2b_orders.csv</code>, <code>da_customer_profiles.csv</code>, and <code>da_product_catalogue.csv</code> with embedded FX rates.</p>
+    <p><span class="label">Mitigation / Owner:</span> Verify with the <strong>Cynaris Project Mentor / Client Data Lead</strong> that embedded order FX rates represent the complete FX feed.</p>
+  </div>
+</body>
+</html>

@@ -149,3 +149,6 @@ Predictive Modeling | L2 Logistic Regression (Stratified 80/20 + 5-Fold CV) + OL
 4. Automated Weekly Compliance Reporting & Weekly Task Alignment
 Weekly Compliance Email Script: weekly_compliance_report.py (./weekly_compliance_report.py) (generates plain-text and HTML weekly digests from tradesight.db and sends via SMTP when configured)
 Weekly Tasks Inventory, Brief Restatement & Acceptance Criteria Map: WEEKLY_TASKS_COMPLETION.md (./WEEKLY_TASKS_COMPLETION.md) | WEEKLY_TASKS_COMPLETION.pdf (./WEEKLY_TASKS_COMPLETION.pdf)
+
+5. Deliverable Approach Note, Risks, and Open Questions
+Approach Note & Engagement Risk Register (Text): WEEK2_APPROACH_AND_RISKS.md (./WEEK2_APPROACH_AND_RISKS.md) | WEEK2_APPROACH_AND_RISKS.pdf (./WEEK2_APPROACH_AND_RISKS.pdf)
