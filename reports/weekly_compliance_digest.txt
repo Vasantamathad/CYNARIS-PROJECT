@@ -1,0 +1,36 @@
+TradeSight Export Analytics - Weekly Compliance Exception Report
+Generated At: 2026-12-28 19:17
+
+1. Portfolio Compliance Summary
+Total Orders Monitored: 1250
+Total Flagged Consignments: 198 (15.84%)
+Average Delay per Flagged Shipment: 7.62 days
+Total Cumulative Compliance Delay: 1509 days
+Total Customs Handling Cost on Flagged Orders: INR 4,500,074.79
+
+2. Exception Breakdown by Root Cause
+Flag Type | Risk Level | Count | Avg Delay | Customs Cost (INR) | Revenue at Risk (INR)
+Customs Inspection Hold | Critical | 40 | 8.3d | INR 1,238,891.18 | INR 83,366,948.28
+HS Code Discrepancy | Moderate | 37 | 7.4d | INR 658,109.11 | INR 36,458,252.31
+Fumigation / Phytosanitary Certificate Delay | Moderate | 34 | 7.3d | INR 610,006.24 | INR 34,070,606.03
+Documentation Incomplete | Moderate | 32 | 8.1d | INR 890,039.21 | INR 58,075,537.84
+Tariff Rate Query | Low | 30 | 6.8d | INR 782,296.77 | INR 49,918,254.34
+Country Sanctions Screening | Critical | 25 | 7.8d | INR 320,732.28 | INR 14,259,876.16
+
+3. Top 15 High-Delay Flagged Consignments Requiring Action
+Order ID | Date | Client | Country | Category | Flag Type | Delay | Customs Cost
+ORD-2025-1349 | 2026-01-11 | Amsterdam Port Traders | Australia | Engineering Goods | Documentation Incomplete | 12d | INR 141,149.99
+ORD-2025-1354 | 2025-01-04 | Riyadh Commercial Corp | Canada | Engineering Goods | HS Code Discrepancy | 12d | INR 135,172.73
+ORD-2025-1479 | 2025-05-29 | Desert Sands Enterprise | Saudi Arabia | Engineering Goods | Tariff Rate Query | 12d | INR 88,916.58
+ORD-2025-2085 | 2025-11-25 | Cologne Auto Works | South Africa | Textiles & Apparel | Fumigation / Phytosanitary Certificate Delay | 12d | INR 45,137.70
+ORD-2025-2078 | 2025-09-07 | Cologne Auto Works | South Africa | Agri & Spices | Customs Inspection Hold | 12d | INR 30,334.84
+ORD-2025-1856 | 2025-01-31 | Bavaria Tech Distribution | United Kingdom | Engineering Goods | Documentation Incomplete | 12d | INR 24,400.90
+ORD-2025-2075 | 2025-11-17 | Rotterdam Logistics Group | Japan | Pharmaceuticals | Fumigation / Phytosanitary Certificate Delay | 12d | INR 24,345.57
+ORD-2025-1059 | 2025-03-06 | Aussie Bulk Distributors | Japan | Engineering Goods | Customs Inspection Hold | 12d | INR 23,895.81
+ORD-2025-2232 | 2025-07-27 | East Asia Freight Logistics | United States | Textiles & Apparel | Customs Inspection Hold | 12d | INR 21,782.72
+ORD-2025-1900 | 2025-05-14 | TransAtlantic Engineering | United States | Pharmaceuticals | Country Sanctions Screening | 12d | INR 14,129.88
+ORD-2025-1346 | 2025-03-10 | Jeddah Industrial Hub | Netherlands | Specialty Chemicals | Fumigation / Phytosanitary Certificate Delay | 12d | INR 13,538.24
+ORD-2025-1066 | 2025-09-10 | Gold Coast Merchants | Singapore | Engineering Goods | Fumigation / Phytosanitary Certificate Delay | 12d | INR 11,756.56
+ORD-2025-1287 | 2025-04-16 | Aussie Bulk Distributors | Japan | Specialty Chemicals | Documentation Incomplete | 12d | INR 11,596.51
+ORD-2025-1921 | 2025-06-21 | Sunway Cargo Corp | Germany | Specialty Chemicals | Documentation Incomplete | 12d | INR 11,298.63
+ORD-2025-1359 | 2025-02-25 | Nordic Horizon Imports | United Kingdom | Textiles & Apparel | Tariff Rate Query | 12d | INR 10,725.63

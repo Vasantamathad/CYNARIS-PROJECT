@@ -145,3 +145,7 @@ Segmentation | RFM Quintiles + Standardized K-Means++ (k=4, Silhouette 0.263) | 
 Cohort Analysis | Onboarding Vintages (2021-2024) + Quarterly NRR | 2022 vintage leads maturity (INR 4.09 Cr/client, 182.3% Q4/Q1 NRR); 2024 vintage suffers highest onboarding friction (18.33% exceptions).
 Hypothesis Testing | Welch's t-test, Chi-Square, One-Way ANOVA, Pearson r | Special export licenses carry 2.94x odds of compliance holds (Chi2=48.78, p<0.0001), eroding -3.47 pp margin and adding +8.95 days transit delay.
 Predictive Modeling | L2 Logistic Regression (Stratified 80/20 + 5-Fold CV) + OLS Margin Regression | Compliance Risk Test ROC-AUC = 0.7137 (65.0% recall); cutting exceptions by 50% recovers +INR 49.35 Lakh profit and saves 754 transit days.
+
+4. Automated Weekly Compliance Reporting & Weekly Task Alignment
+Weekly Compliance Email Script: weekly_compliance_report.py (./weekly_compliance_report.py) (generates plain-text and HTML weekly digests from tradesight.db and sends via SMTP when configured)
+Weekly Tasks Inventory, Brief Restatement & Acceptance Criteria Map: WEEKLY_TASKS_COMPLETION.md (./WEEKLY_TASKS_COMPLETION.md) | WEEKLY_TASKS_COMPLETION.pdf (./WEEKLY_TASKS_COMPLETION.pdf)
