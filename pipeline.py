@@ -119,6 +119,7 @@ def step2_transform(customers, products, orders):
         d_disp = datetime.datetime.strptime(rec["dispatch_date"], "%Y-%m-%d").date()
         d_target = datetime.datetime.strptime(rec["target_delivery_date"], "%Y-%m-%d").date()
         rec["target_transit_days"] = (d_target - d_disp).days
+        rec["actual_delivery_date"] = str(rec.get("actual_delivery_date", "")).strip() or None
         
         transit_days_raw = str(rec.get("transit_days", "")).strip()
         if transit_days_raw:

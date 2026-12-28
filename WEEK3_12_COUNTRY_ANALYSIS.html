@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TradeSight Export Analytics - Week 3 12-Country Analysis Plan, Data Quality &amp; Checks</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; max-width: 1020px; margin: 28px auto; padding: 0 24px; line-height: 1.5; font-size: 12.5px; }
+  .hdr { background: #0d2b33; color: #fff; padding: 20px 26px; border-radius: 8px; border-bottom: 4px solid #007f86; margin-bottom: 18px; }
+  .hdr h1 { margin: 0 0 6px 0; font-size: 19px; }
+  .hdr p { margin: 2px 0; color: #cbd5e1; font-size: 12px; }
+  h2 { color: #0d2b33; border-bottom: 2px solid #007f86; padding-bottom: 4px; margin-top: 22px; font-size: 15.5px; }
+  .box { background: #f8fafc; border-left: 4px solid #007f86; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 11.5px; }
+  th { background: #0d2b33; color: #fff; text-align: left; padding: 7px 8px; }
+  td { border-bottom: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>TradeSight Export Analytics - Week 3: 12-Country Analysis Plan, Data Quality &amp; Pass/Fail Checks</h1>
+    <p>Candidate: Vasanta Mathad | Client: TradeSight Global Export Management Ltd. (Chennai) | Scripts: pipeline.py &amp; check_12_country_analysis.py</p>
+    <p>Repo: https://github.com/Vasantamathad/CYNARIS-PROJECT | Live BI: https://cynaris.vercel.app/</p>
+  </div>
+
+  <h2>Task 1: Plan and Draft - 12-Country Analysis</h2>
+  <div class="box">
+    <strong>Business Question:</strong> How do export shipment volumes, booked vs. realized INR revenue, gross profit margins, FX drift variance, transit lead times, and compliance holds differ across TradeSight's 12 destination markets?<br>
+    <strong>Quality Fixes Implemented:</strong> (1) Fixed SQL NULL normalization in <code>pipeline.py</code> for 66 <em>In Transit</em> rows whose blank <code>actual_delivery_date</code> previously skewed OTD% (corrected to <strong>35.14%</strong> across 1,184 delivered orders); (2) Enforced string <code>VARCHAR</code> typing on leading-zero HS codes; (3) Built Star Schema warehouse (<code>tradesight.db</code>) and <code>vw_country_fx_summary</code>.<br>
+    <strong>Baseline Highlights:</strong> Total Realized Revenue = <strong>INR 1,724,140,493.69</strong> | Gross Profit = <strong>INR 494,730,887.74</strong> (28.69% margin) | Net FX Impact = <strong>-INR 1,230,050.67</strong>. Japan leads revenue (INR 189.23M); Netherlands leads margin (30.34%); France (-INR 799.28k) and Germany (-INR 682.21k) drive largest FX erosion.
+  </div>
+
+  <h2>Task 2: Data Quality Note (Missing Values, Outliers &amp; Handling)</h2>
+  <table>
+    <thead><tr><th>Metric / Field</th><th>Observed Distribution &amp; Anomalies</th><th>Handling Method</th></tr></thead>
+    <tbody>
+      <tr><td><strong>actual_delivery_date &amp; transit_days</strong></td><td><strong>66 missing rows (5.28%)</strong> across 1,250 orders; 0 missing in customer or product master CSVs.</td><td>All 66 rows belong to active <em>In Transit</em> shipments. Normalized to SQL <code>NULL</code> in <code>pipeline.py</code>; retained in revenue/FX totals but excluded from delivered OTD% &amp; transit mean denominators.</td></tr>
+      <tr><td><strong>order_value_inr_realized</strong></td><td>Min INR 15.5k | Med INR 468.5k | Max INR 18.29M | <strong>107 upper IQR outliers</strong> (&gt;INR 3.79M).</td><td>Verified as legitimate high-ticket Engineering orders (Electric Motors, Subsea Valves). Retained in full and log-transformed (<code>log1p</code>) for ML.</td></tr>
+      <tr><td><strong>profit_margin_pct</strong></td><td>Min -11.85% | Med 30.66% | Max 46.12% | <strong>18 low / 1 high IQR outliers</strong>.</td><td>Low outliers correspond to Air Cargo shipments penalized by compliance holds (-3.47 pp penalty). Retained as analytical signals.</td></tr>
+      <tr><td><strong>fx_gain_loss_inr</strong></td><td>Min -INR 492.3k | Med INR 0 | Max +INR 395.5k | <strong>161 low / 159 high IQR outliers</strong>.</td><td>Retained without winsorizing to preserve exact CFO FX variance; segmented into 3 FX exposure tiers.</td></tr>
+      <tr><td><strong>transit_days (delivered)</strong></td><td>n=1,184 | Min 2d | Med 22d | Max 52d | <strong>0 IQR outliers</strong>.</td><td>Clean bimodal Air (7.0d) vs Sea (25.8d) distribution verified.</td></tr>
+      <tr><td><strong>compliance_delay_days</strong></td><td>198 flagged exceptions (15.84%) ranging up to 12 delay days (1,509 cumulative days).</td><td>Retained and surfaced via <code>vw_compliance_risk_register</code> and automated weekly digest.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Task 3: 12-Country Analysis Concrete Pass/Fail Checklist (8/8 PASS Verified)</h2>
+  <table>
+    <thead><tr><th>Check ID</th><th>Concrete Pass/Fail Rule</th><th>Required Data / Inputs</th><th>Test Result</th></tr></thead>
+    <tbody><tr><td><strong>CHK-01</strong></td><td>Exactly 12 destination countries present</td><td><code>fct_export_orders.destination_country, dim_countries.country_name</code></td><td><strong style='color:#15803d'>PASS</strong> (observed_countries=12)</td></tr><tr><td><strong>CHK-02</strong></td><td>Sum of country shipment counts reconciles to 1,250 total orders</td><td><code>fct_export_orders.order_id, fct_export_orders.destination_country</code></td><td><strong style='color:#15803d'>PASS</strong> (sum_orders=1250)</td></tr><tr><td><strong>CHK-03</strong></td><td>Zero null or blank destination country keys</td><td><code>fct_export_orders.destination_country</code></td><td><strong style='color:#15803d'>PASS</strong> (null_or_blank=0)</td></tr><tr><td><strong>CHK-04</strong></td><td>FX gain/loss identity holds (realized - booked = fx_gain_loss_inr)</td><td><code>order_value_inr_realized, order_value_inr_booked, fx_gain_loss_inr</code></td><td><strong style='color:#15803d'>PASS</strong> (mismatches=0)</td></tr><tr><td><strong>CHK-05</strong></td><td>All booking and settlement FX rates strictly positive</td><td><code>booking_fx_rate, settlement_fx_rate</code></td><td><strong style='color:#15803d'>PASS</strong> (non_positive_rows=0)</td></tr><tr><td><strong>CHK-06</strong></td><td>Delivered orders have transit_days and In Transit orders store SQL NULL delivery dates</td><td><code>shipment_status, actual_delivery_date, transit_days</code></td><td><strong style='color:#15803d'>PASS</strong> (bad_delivered=0, bad_intransit=0)</td></tr><tr><td><strong>CHK-07</strong></td><td>Order gross margin % matches gross_profit_inr / order_value_inr_realized</td><td><code>gross_profit_inr, order_value_inr_realized, profit_margin_pct</code></td><td><strong style='color:#15803d'>PASS</strong> (mismatches=0)</td></tr><tr><td><strong>CHK-08</strong></td><td>12-country realized revenue reconciles exactly to total portfolio revenue</td><td><code>vw_country_fx_summary, fct_export_orders.order_value_inr_realized</code></td><td><strong style='color:#15803d'>PASS</strong> (country_sum=1724140493.69, portfolio_total=1724140493.69)</td></tr></tbody>
+  </table>
+</body>
+</html>

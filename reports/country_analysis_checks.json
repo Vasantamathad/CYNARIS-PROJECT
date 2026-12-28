@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "check_id": "CHK-01",
+      "name": "Exactly 12 destination countries present",
+      "status": "PASS",
+      "details": "observed_countries=12",
+      "inputs_needed": "fct_export_orders.destination_country, dim_countries.country_name"
+    },
+    {
+      "check_id": "CHK-02",
+      "name": "Sum of country shipment counts reconciles to 1,250 total orders",
+      "status": "PASS",
+      "details": "sum_orders=1250",
+      "inputs_needed": "fct_export_orders.order_id, fct_export_orders.destination_country"
+    },
+    {
+      "check_id": "CHK-03",
+      "name": "Zero null or blank destination country keys",
+      "status": "PASS",
+      "details": "null_or_blank=0",
+      "inputs_needed": "fct_export_orders.destination_country"
+    },
+    {
+      "check_id": "CHK-04",
+      "name": "FX gain/loss identity holds (realized - booked = fx_gain_loss_inr)",
+      "status": "PASS",
+      "details": "mismatches=0",
+      "inputs_needed": "order_value_inr_realized, order_value_inr_booked, fx_gain_loss_inr"
+    },
+    {
+      "check_id": "CHK-05",
+      "name": "All booking and settlement FX rates strictly positive",
+      "status": "PASS",
+      "details": "non_positive_rows=0",
+      "inputs_needed": "booking_fx_rate, settlement_fx_rate"
+    },
+    {
+      "check_id": "CHK-06",
+      "name": "Delivered orders have transit_days and In Transit orders store SQL NULL delivery dates",
+      "status": "PASS",
+      "details": "bad_delivered=0, bad_intransit=0",
+      "inputs_needed": "shipment_status, actual_delivery_date, transit_days"
+    },
+    {
+      "check_id": "CHK-07",
+      "name": "Order gross margin % matches gross_profit_inr / order_value_inr_realized",
+      "status": "PASS",
+      "details": "mismatches=0",
+      "inputs_needed": "gross_profit_inr, order_value_inr_realized, profit_margin_pct"
+    },
+    {
+      "check_id": "CHK-08",
+      "name": "12-country realized revenue reconciles exactly to total portfolio revenue",
+      "status": "PASS",
+      "details": "country_sum=1724140493.69, portfolio_total=1724140493.69",
+      "inputs_needed": "vw_country_fx_summary, fct_export_orders.order_value_inr_realized"
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

@@ -152,3 +152,7 @@ Weekly Tasks Inventory, Brief Restatement & Acceptance Criteria Map: WEEKLY_TASK
 
 5. Deliverable Approach Note, Risks, and Open Questions
 Approach Note & Engagement Risk Register (Text): WEEK2_APPROACH_AND_RISKS.md (./WEEK2_APPROACH_AND_RISKS.md) | WEEK2_APPROACH_AND_RISKS.pdf (./WEEK2_APPROACH_AND_RISKS.pdf)
+
+6. Week 3: 12-Country Analysis Plan, Data Quality Baseline & Pass/Fail Suite
+Week 3 Documentation (Text): week3 readme.md (./week3%20readme.md) | WEEK3_12_COUNTRY_ANALYSIS.md (./WEEK3_12_COUNTRY_ANALYSIS.md) | WEEK3_12_COUNTRY_ANALYSIS.pdf (./WEEK3_12_COUNTRY_ANALYSIS.pdf)
+Automated 12-Country Pass/Fail Checker: check_12_country_analysis.py (./check_12_country_analysis.py) -> 8/8 checks passing (reports/country_analysis_checks.json)
