@@ -72,33 +72,33 @@ Executive C-Suite KPI Rollup
 Destination Country Performance Summary (12 Markets)
 
 Country | Settlement Currency | Orders | Realized Revenue (INR) | Gross Profit (INR) | Margin % | Net FX Drift (INR) | FX Drift %
-United States | USD | 119 | INR 166,825,910.40 | INR 47,882,410.20 | 28.70% | +INR 8,380.50 | +0.005%
-Singapore | SGD | 116 | INR 169,842,120.50 | INR 48,724,930.10 | 28.69% | -INR 519,560.20 | -0.305%
-United Kingdom | GBP | 103 | INR 160,104,220.30 | INR 46,120,450.00 | 28.81% | +INR 124,810.00 | +0.078%
-Australia | AUD | 100 | INR 162,340,950.20 | INR 46,520,110.40 | 28.66% | +INR 438,910.20 | +0.271%
-Netherlands | EUR | 106 | INR 156,070,440.10 | INR 44,890,320.30 | 28.76% | +INR 173,970.50 | +0.112%
-South Africa | ZAR | 110 | INR 158,490,120.40 | INR 45,080,230.10 | 28.44% | +INR 344,160.00 | +0.218%
-Germany | EUR | 85 | INR 130,680,220.10 | INR 37,890,440.50 | 29.00% | -INR 682,210.40 | -0.519%
-Japan | JPY | 109 | INR 189,230,550.84 | INR 53,860,120.40 | 28.46% | +INR 69,410.15 | +0.037%
-France | EUR | 98 | INR 118,160,330.20 | INR 33,910,210.00 | 28.70% | -INR 799,280.60 | -0.672%
-Saudi Arabia | SAR | 100 | INR 116,630,450.50 | INR 33,470,120.30 | 28.70% | -INR 566,350.20 | -0.483%
-United Arab Emirates | AED | 99 | INR 111,170,120.30 | INR 32,040,110.10 | 28.82% | +INR 336,410.10 | +0.304%
-Canada | CAD | 105 | INR 84,600,050.25 | INR 24,270,370.24 | 28.69% | -INR 158,700.72 | -0.187%
-Platform Total | 10 Currencies | 1,250 | INR 1,724,140,493.69 | INR 494,730,887.74 | 28.69% | -INR 1,230,050.67 | -0.071%
+Japan | JPY | 109 | INR 189,225,440.12 | INR 52,801,619.80 | 27.90% | +INR 69,413.88 | +0.020%
+Singapore | SGD | 116 | INR 169,836,440.14 | INR 49,387,218.30 | 29.08% | -INR 519,560.36 | +0.173%
+United States | USD | 119 | INR 166,832,909.22 | INR 46,895,802.45 | 28.11% | +INR 8,380.30 | +0.241%
+Australia | AUD | 100 | INR 162,336,174.68 | INR 46,530,578.81 | 28.66% | +INR 438,907.87 | +0.001%
+United Kingdom | GBP | 103 | INR 160,104,571.13 | INR 46,004,994.93 | 28.73% | +INR 124,811.02 | +0.370%
+South Africa | ZAR | 110 | INR 158,494,614.76 | INR 46,550,177.66 | 29.37% | +INR 344,158.72 | +0.084%
+Netherlands | EUR | 106 | INR 156,066,224.19 | INR 47,347,065.04 | 30.34% | +INR 173,968.84 | -0.004%
+Germany | EUR | 85 | INR 130,680,357.18 | INR 35,708,076.14 | 27.32% | -INR 682,208.98 | -0.070%
+France | EUR | 98 | INR 118,164,674.52 | INR 33,225,729.50 | 28.12% | -INR 799,284.28 | -0.206%
+Saudi Arabia | SAR | 100 | INR 116,627,016.56 | INR 33,187,667.40 | 28.46% | -INR 566,349.94 | -0.176%
+United Arab Emirates | AED | 99 | INR 111,172,055.25 | INR 32,690,820.09 | 29.41% | +INR 336,413.40 | +0.344%
+Canada | CAD | 105 | INR 84,600,015.94 | INR 24,401,137.62 | 28.84% | -INR 158,701.14 | -0.410%
+Platform Total | 10 Currencies | 1,250 | INR 1,724,140,493.69 | INR 494,730,887.74 | 28.69% | -INR 1,230,050.67 | +0.025%
 
 Top 10 Most Profitable B2B Clients
 
 Rank | Client Company Name | Country | Tier | Orders | Realized Revenue | Gross Profit | Margin %
-#1 | Desert Sands Enterprise | Saudi Arabia | Enterprise | 38 | INR 46.73M | INR 13.38M | 28.63%
-#2 | Tokyo Global Partners | Japan | Enterprise | 32 | INR 46.61M | INR 13.25M | 28.43%
-#3 | Pretoria Industrial Supplies | South Africa | Strategic | 32 | INR 44.17M | INR 12.56M | 28.44%
-#4 | Singapore Straits Ltd | Singapore | Strategic | 29 | INR 43.68M | INR 12.52M | 28.66%
-#5 | Titan Heavy Spares | Australia | Growth | 27 | INR 43.43M | INR 12.44M | 28.65%
-#6 | Pacific Rim Trade Corp | Singapore | Strategic | 30 | INR 42.75M | INR 12.28M | 28.72%
-#7 | Gold Coast Merchants | Australia | Mid-Market | 28 | INR 42.34M | INR 12.18M | 28.77%
-#8 | East Asia Freight Logistics | Singapore | Growth | 27 | INR 42.06M | INR 12.04M | 28.63%
-#9 | Southern Cross Trading | Australia | Growth | 26 | INR 41.52M | INR 11.90M | 28.66%
-#10 | Sunway Cargo Corp | Australia | Strategic | 28 | INR 41.21M | INR 11.83M | 28.71%
+#1 | Aussie Bulk Distributors | Japan | Growth | 41 | INR 90.62M | INR 25.74M | 28.40%
+#2 | Sharjah Trading House | South Africa | Enterprise | 36 | INR 80.26M | INR 23.31M | 29.05%
+#3 | Lyon Precision Tools | Netherlands | Growth | 37 | INR 78.33M | INR 22.77M | 29.07%
+#4 | Gold Coast Merchants | Singapore | Strategic | 37 | INR 71.54M | INR 21.00M | 29.35%
+#5 | Emirates Trade Network | United Kingdom | Growth | 23 | INR 56.25M | INR 16.57M | 29.46%
+#6 | East Asia Freight Logistics | United States | Enterprise | 25 | INR 57.85M | INR 15.91M | 27.51%
+#7 | Pacific Rim Trade Corp | Singapore | Enterprise | 33 | INR 55.23M | INR 15.77M | 28.55%
+#8 | Pretoria Industrial Supplies | France | Enterprise | 31 | INR 53.06M | INR 15.27M | 28.78%
+#9 | Vanderbilt & Sons | Netherlands | Strategic | 32 | INR 46.22M | INR 14.66M | 31.71%
+#10 | Marseille Cargo Ltd | Australia | Mid-Market | 26 | INR 50.05M | INR 14.23M | 28.43%
 
 3. How to Run the Repeatable Pipeline
 
@@ -156,3 +156,7 @@ Approach Note & Engagement Risk Register (Text): WEEK2_APPROACH_AND_RISKS.md (./
 6. Week 3: 12-Country Analysis Plan, Data Quality Baseline & Pass/Fail Suite
 Week 3 Documentation (Text): week3 readme.md (./week3%20readme.md) | WEEK3_12_COUNTRY_ANALYSIS.md (./WEEK3_12_COUNTRY_ANALYSIS.md) | WEEK3_12_COUNTRY_ANALYSIS.pdf (./WEEK3_12_COUNTRY_ANALYSIS.pdf)
 Automated 12-Country Pass/Fail Checker: check_12_country_analysis.py (./check_12_country_analysis.py) -> 8/8 checks passing (reports/country_analysis_checks.json)
+
+7. Week 4: Core Analysis, Four Python Charts, and Reconciliation Audit
+Week 4 Report (Plain Text): week4 readme.md (./week4%20readme.md) | WEEK4_CORE_ANALYSIS_AND_VISUALS.pdf (./WEEK4_CORE_ANALYSIS_AND_VISUALS.pdf)
+Chart Generator Script: week4_charts.py (./week4_charts.py) -> charts/chart1_monthly_trend.png, chart2_margin_distribution.png, chart3_country_comparison.png, chart4_fx_margin_correlation.png

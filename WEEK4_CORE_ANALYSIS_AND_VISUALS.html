@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TradeSight Export Analytics - Week 4 Core Analysis &amp; Visualizations</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; max-width: 1000px; margin: 24px auto; padding: 0 24px; line-height: 1.55; font-size: 13px; }
+  .hdr { background: #0d2b33; color: #fff; padding: 20px 26px; border-radius: 8px; border-bottom: 4px solid #007f86; margin-bottom: 20px; }
+  .hdr h1 { margin: 0 0 6px 0; font-size: 19px; }
+  .hdr p { margin: 2px 0; color: #cbd5e1; font-size: 12px; }
+  h2 { color: #0d2b33; border-bottom: 2px solid #007f86; padding-bottom: 4px; margin-top: 24px; font-size: 16px; }
+  .chart-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 20px; background: #ffffff; page-break-inside: avoid; }
+  .chart-card img { width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 4px; }
+  .note { background: #f8fafc; border-left: 4px solid #007f86; padding: 10px 14px; margin-top: 10px; font-size: 12.5px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 11.5px; }
+  th { background: #0d2b33; color: #fff; text-align: left; padding: 7px 8px; }
+  td { border-bottom: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: top; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>TradeSight Export Analytics - Week 4: Core Analysis, Four Charts &amp; 12-Country Validation</h1>
+    <p>Prepared by: Vasanta Mathad | TradeSight Global Export Management Ltd. (Chennai, 50 clients across 12 countries)</p>
+    <p>Repo: https://github.com/Vasantamathad/CYNARIS-PROJECT | Live BI: https://cynaris.vercel.app/</p>
+  </div>
+
+  <h2>1. Four Core Python Charts &amp; Interpretation Notes (week4_charts.py)</h2>
+
+  <div class="chart-card">
+    <img src="charts/chart1_monthly_trend.png" alt="Monthly Trend Chart">
+    <div class="note">
+      <strong>Interpretation (Trend):</strong> Monthly revenue mostly sits between INR 96M and INR 129M, with three seasonal peaks in April 2025 (INR 148.53M), September 2025 (INR 158.40M), and December 2025 (INR 184.42M). Gross margin holds steady near 28% to 30% each month. Booking forward FX cover and container capacity before quarter-ends will prevent seasonal clearance backlogs from spilling into January (when we saw -INR 1,058.27k FX loss in 2026-01).
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <img src="charts/chart2_margin_distribution.png" alt="Margin Distribution Chart">
+    <div class="note">
+      <strong>Interpretation (Distribution):</strong> Most orders fall between 25% and 35% margin (848 of 1,250 shipments), while 21 of the 28 low-margin tail orders under 20% are compliance-flagged consignments. Compliant shipments average 30.94% margin compared to 27.47% for flagged shipments (-3.47 pp drop, Welch t = 6.50, p &lt; 0.0001). Low margins are driven largely by preventable customs holds rather than base pricing.
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <img src="charts/chart3_country_comparison.png" alt="12-Country Comparison Chart">
+    <div class="note">
+      <strong>Interpretation (Comparison):</strong> Japan leads realized revenue at INR 189.23M (109 orders), followed by Singapore (INR 169.84M) and the US (INR 166.83M), while Canada is smallest at INR 84.60M. FX impact flips the ranking: France (-INR 799.3k), Germany (-INR 682.2k), Saudi Arabia (-INR 566.3k), and Singapore (-INR 519.6k) drive the biggest currency losses, while Netherlands achieves the highest margin (30.34%) alongside +INR 174.0k FX gain.
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <img src="charts/chart4_fx_margin_correlation.png" alt="FX vs Margin Correlation Chart">
+    <div class="note">
+      <strong>Interpretation (Correlation):</strong> FX spot drift % correlates positively with realized gross margin % (Pearson r = 0.2431, p &lt; 0.0001; +0.67 pp margin per +1% favorable FX shift). Meanwhile, red compliance-flagged dots pull down the bottom half regardless of currency direction, showing that FX hedging (EUR, SAR, SGD) and pre-clearance compliance checks protect separate parts of margin.
+    </div>
+  </div>
+
+  <h2>2. Reconciliation of Two Headline Numbers Back to Raw CSV (da_b2b_orders.csv)</h2>
+  <table>
+    <thead><tr><th>Headline Metric</th><th>Raw CSV Verified Value</th><th>Previous Document / Pipeline Discrepancy Found &amp; Fixed</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Portfolio &amp; 12-Country Realized Revenue</strong></td><td>INR 1,724,140,493.69 across 1,250 orders (Japan #1 at INR 189,225,440.12)</td><td>Grand total matched to the paise, but CHECKPOINT_1 had an early draft table placing US at 172.40M / Japan at 128.94M, and README.md had INR 4k-7k rounding differences per country. Both files are now updated and reconciled to da_b2b_orders.csv.</td></tr>
+      <tr><td><strong>Net FX Impact &amp; On-Time Delivery Rate</strong></td><td>Net FX: -INR 1,230,050.67 (0.00 difference vs Realized minus Booked) | OTD: 35.14% (416 / 1,184 delivered)</td><td>Earlier pipeline runs printed 33.28% OTD (416/1,250) because 66 In Transit rows had blank strings instead of SQL NULL in actual_delivery_date, and data_profiling_report.json showed 38.88%. Fixed SQL NULL handling in pipeline.py so OTD reconciles to 35.14%.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Check-by-Check Proof for "12-Country Analysis" (All 6 Checks Verified)</h2>
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Verified Evidence &amp; Fixes Applied</th></tr></thead>
+    <tbody>
+      <tr><td>CHK-01: 12 Destination Countries</td><td><strong>MET</strong></td><td>SELECT COUNT(DISTINCT destination_country) = 12 in fct_export_orders and Chart 3.</td></tr>
+      <tr><td>CHK-02: 1,250 Total Orders Reconciled</td><td><strong>MET</strong></td><td>Sum across 12 countries in vw_country_fx_summary = 1,250 shipments.</td></tr>
+      <tr><td>CHK-03: Zero Null Country Keys</td><td><strong>MET</strong></td><td>check_12_country_analysis.py verified null_or_blank = 0 and 0 orphaned FKs.</td></tr>
+      <tr><td>CHK-04: FX Gain/Loss Identity</td><td><strong>MET</strong></td><td>Realized - Booked = fx_gain_loss_inr within 0.05 INR on all 1,250 rows (0 mismatches).</td></tr>
+      <tr><td>CHK-05: Docs Reconciled to Raw Data</td><td><strong>PARTLY MET -&gt; FIXED</strong></td><td>Corrected stale country tables and OTD% in README.md and CHECKPOINT_1 before submission; 8/8 checks PASS.</td></tr>
+      <tr><td>CHK-06: 4 Core Charts + Notes</td><td><strong>MET</strong></td><td>4 PNG/SVG charts generated in charts/ via week4_charts.py with interpretation notes.</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

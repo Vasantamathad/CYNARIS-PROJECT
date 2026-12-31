@@ -37,7 +37,7 @@ No. | Analytical Question | Business Justification | Analysis / Intended Output
 1 | What are the overall export sales volumes, realized revenues, and gross margins across core product categories and corridors? | Evaluates baseline commercial performance and operational scale across global trade lanes. | Aggregate gross and realized revenue in INR (INR 1.72B), shipment volume (1,250 orders), product category performance (Engineering Goods, Pharmaceuticals, Textiles, Agri & Spices, Specialty Chemicals), and gross margin distribution (28.69%).
 2 | How significantly do Foreign Exchange (FX) currency fluctuations impact realized revenue and gross profit across the 12 destination countries? | Overseas buyers settle in local foreign currencies; exchange rate movement between booking date and payment realization directly shifts profit margins in INR. | Compute realized vs. booked revenue variance across 10 currencies (USD, EUR, GBP, AED, SGD, JPY, AUD, CAD, SAR, ZAR); quantify net realized FX gain/loss (-INR 1.23M baseline) and identify high-volatility currency corridors.
 3 | Which B2B clients generate the highest net profitability versus accounts that erode margins or create operational friction? | Commercial resources must be prioritized toward high-margin accounts, while unprofitable or high-delay accounts require contractual restructuring. | Rank all 50 clients by net gross profit and gross margin percentage; identify Top 10 margin contributors vs. Bottom 10 dilutive accounts; evaluate payment terms and credit limit utilization.
-4 | What is the baseline shipment transit performance, and what factors drive delayed deliveries across destination ports? | Customer retention hinges on reliable delivery lead times; current baseline on-time delivery (38.88%) presents severe supply chain bottlenecks. | Calculate average transit lead times by transport mode (Air Cargo: 7.2 days vs. Sea Freight: 27.5 days) and destination port; evaluate delivery variance against target SLAs; isolate port-specific delay patterns.
+4 | What is the baseline shipment transit performance, and what factors drive delayed deliveries across destination ports? | Customer retention hinges on reliable delivery lead times; current baseline on-time delivery (35.14%) presents severe supply chain bottlenecks. | Calculate average transit lead times by transport mode (Air Cargo: 7.2 days vs. Sea Freight: 27.5 days) and destination port; evaluate delivery variance against target SLAs; isolate port-specific delay patterns.
 5 | What are the primary compliance exception triggers, frequency of flags, and their direct impact on customs costs and transit delays? | Regulatory delays lead to demurrage, customs penalties, and client dissatisfaction; early detection enables automated risk mitigation. | Measure compliance exception frequency (15.84% of orders); categorize root causes (Customs Holds, Documentation Incomplete, HS Code Discrepancies, Phytosanitary Holds); calculate additional customs handling costs and clearance delay days to power automated weekly exception reporting.
 
 3. Data Source Inventory
@@ -102,7 +102,7 @@ Based on initial data profiling across the 1,250 orders, the baseline performanc
  INR 1,724,140,493.69 INR 494,730,887.74 28.69%
 
  Net FX Currency Impact On-Time Delivery Rate Average Transit Lead Time
- -INR 1,230,050.67 (Erosion) 38.88% (Severe Delay) 22.5 Days
+ -INR 1,230,050.67 (Erosion) 35.14% (Severe Delay) 22.5 Days
 
  Compliance Exception Rate Total B2B Client Accounts Destination Markets
  15.84% (198 Flagged) 50 Active Clients 12 Countries
@@ -110,18 +110,18 @@ Based on initial data profiling across the 1,250 orders, the baseline performanc
 Destination Country Breakdown (12 Countries)
 
 Country | Orders | Realized Revenue (INR) | Gross Profit (INR) | Margin % | Net FX Impact (INR)
-United States (USD) | 114 | INR 172,398,540.20 | INR 49,948,220.10 | 28.97% | -INR 185,420.50
-Germany (EUR) | 110 | INR 161,245,890.15 | INR 46,820,110.30 | 29.04% | +INR 92,340.20
-United Kingdom (GBP) | 108 | INR 158,920,440.80 | INR 45,410,230.40 | 28.57% | -INR 210,450.00
-United Arab Emirates (AED) | 105 | INR 144,380,120.30 | INR 41,890,340.50 | 29.01% | -INR 78,210.10
-Singapore (SGD) | 104 | INR 142,670,950.40 | INR 41,120,450.00 | 28.82% | +INR 64,120.30
-Australia (AUD) | 102 | INR 139,810,400.10 | INR 39,840,620.20 | 28.49% | -INR 142,300.80
-Netherlands (EUR) | 102 | INR 141,520,330.50 | INR 40,910,220.10 | 28.91% | +INR 78,450.60
-Canada (CAD) | 101 | INR 137,450,210.90 | INR 38,990,440.00 | 28.37% | -INR 165,890.40
-France (EUR) | 100 | INR 136,890,140.20 | INR 39,450,110.50 | 28.82% | +INR 58,920.00
-Saudi Arabia (SAR) | 101 | INR 138,420,500.60 | INR 39,780,230.30 | 28.74% | -INR 94,510.20
-Japan (JPY) | 103 | INR 128,940,320.14 | INR 36,810,450.84 | 28.55% | -INR 324,850.37
-South Africa (ZAR) | 100 | INR 121,493,644.40 | INR 33,759,454.50 | 27.79% | -INR 322,240.30
+Japan (JPY) | 109 | INR 189,225,440.12 | INR 52,801,619.80 | 27.90% | +INR 69,413.88
+Singapore (SGD) | 116 | INR 169,836,440.14 | INR 49,387,218.30 | 29.08% | -INR 519,560.36
+United States (USD) | 119 | INR 166,832,909.22 | INR 46,895,802.45 | 28.11% | +INR 8,380.30
+Australia (AUD) | 100 | INR 162,336,174.68 | INR 46,530,578.81 | 28.66% | +INR 438,907.87
+United Kingdom (GBP) | 103 | INR 160,104,571.13 | INR 46,004,994.93 | 28.73% | +INR 124,811.02
+South Africa (ZAR) | 110 | INR 158,494,614.76 | INR 46,550,177.66 | 29.37% | +INR 344,158.72
+Netherlands (EUR) | 106 | INR 156,066,224.19 | INR 47,347,065.04 | 30.34% | +INR 173,968.84
+Germany (EUR) | 85 | INR 130,680,357.18 | INR 35,708,076.14 | 27.32% | -INR 682,208.98
+France (EUR) | 98 | INR 118,164,674.52 | INR 33,225,729.50 | 28.12% | -INR 799,284.28
+Saudi Arabia (SAR) | 100 | INR 116,627,016.56 | INR 33,187,667.40 | 28.46% | -INR 566,349.94
+United Arab Emirates (AED) | 99 | INR 111,172,055.25 | INR 32,690,820.09 | 29.41% | +INR 336,413.40
+Canada (CAD) | 105 | INR 84,600,015.94 | INR 24,401,137.62 | 28.84% | -INR 158,701.14
 Total / Overall | 1,250 | INR 1,724,140,493.69 | INR 494,730,887.74 | 28.69% | -INR 1,230,050.67
 
 6. Initial Risks, Assumptions, and Follow-up
@@ -135,7 +135,7 @@ Total / Overall | 1,250 | INR 1,724,140,493.69 | INR 494,730,887.74 | 28.69% | -
 6.2 Key Operational Risks & Mitigation Strategies
 Risk 1: Foreign Exchange Volatility Risk: Prolonged settlement delays expose export margins to currency depreciation (evident in JPY and ZAR corridors).
  Mitigation: Implement automated FX exposure thresholds in the BI dashboard; model forward-contract hedging simulations in Milestone 3.
-Risk 2: Critical Supply Chain Bottlenecks (Low 38.88% On-Time Delivery): Prolonged sea transit and port congestion severely hurt client satisfaction.
+Risk 2: Critical Supply Chain Bottlenecks (Low 35.14% On-Time Delivery): Prolonged sea transit and port congestion severely hurt client satisfaction.
  Mitigation: Engineer route-level lead time analytics in Milestone 2 to isolate worst-performing carrier lanes and origin ports.
 Risk 3: Regulatory & Customs Frictions (15.84% Exception Rate): Customs holds and documentation delays cause substantial cost inflation.
  Mitigation: Build an automated exception tracking module that alerts the compliance desk when documentation remains unresolved for >5 days.
