@@ -160,3 +160,7 @@ Automated 12-Country Pass/Fail Checker: check_12_country_analysis.py (./check_12
 7. Week 4: Core Analysis, Four Python Charts, and Reconciliation Audit
 Week 4 Report (Plain Text): week4 readme.md (./week4%20readme.md) | WEEK4_CORE_ANALYSIS_AND_VISUALS.pdf (./WEEK4_CORE_ANALYSIS_AND_VISUALS.pdf)
 Chart Generator Script: week4_charts.py (./week4_charts.py) -> charts/chart1_monthly_trend.png, chart2_margin_distribution.png, chart3_country_comparison.png, chart4_fx_margin_correlation.png
+
+8. Week 5: Currency Impact Computed, Labeled FX Charts & Client Compliance Evidence
+Week 5 Report (Plain Text): week5 readme.md (./week5%20readme.md) | WEEK5_CURRENCY_IMPACT_ANALYSIS.pdf (./WEEK5_CURRENCY_IMPACT_ANALYSIS.pdf)
+Week 5 FX Analysis & Charts Script: week5_fx_analysis.py (./week5_fx_analysis.py) -> charts/w5_chart1_fx_monthly_trend.png, w5_chart2_fx_drift_distribution.png, w5_chart3_currency_client_comparison.png, w5_chart4_size_vs_fx_correlation.png, reports/currency_client_summary.csv

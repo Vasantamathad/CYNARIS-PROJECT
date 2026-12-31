@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TradeSight Export Analytics - Week 5 Currency Impact Computed</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; max-width: 1000px; margin: 24px auto; padding: 0 24px; line-height: 1.55; font-size: 13px; }
+  .hdr { background: #0d2b33; color: #fff; padding: 20px 26px; border-radius: 8px; border-bottom: 4px solid #007f86; margin-bottom: 20px; }
+  .hdr h1 { margin: 0 0 6px 0; font-size: 19px; }
+  .hdr p { margin: 2px 0; color: #cbd5e1; font-size: 12px; }
+  h2 { color: #0d2b33; border-bottom: 2px solid #007f86; padding-bottom: 4px; margin-top: 24px; font-size: 16px; }
+  .chart-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 18px; background: #fff; page-break-inside: avoid; }
+  .chart-card img { width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 4px; }
+  .note { background: #f8fafc; border-left: 4px solid #007f86; padding: 10px 14px; margin-top: 10px; font-size: 12.5px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 11.5px; }
+  th { background: #0d2b33; color: #fff; text-align: left; padding: 7px 8px; }
+  td { border-bottom: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: top; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>TradeSight Export Analytics - Week 5: Currency Impact Computed &amp; Client/Compliance Evidence</h1>
+    <p>Prepared by: Vasanta Mathad | Data Sources: da_b2b_orders.csv + da_customer_profiles.csv (p134_clients.csv) | Script: week5_fx_analysis.py</p>
+    <p>Repo: https://github.com/Vasantamathad/CYNARIS-PROJECT | Live BI: https://cynaris.vercel.app/</p>
+  </div>
+
+  <h2>1. Four Labeled FX Charts (Question Answered &amp; Key Number on Each Chart)</h2>
+
+  <div class="chart-card">
+    <img src="charts/w5_chart1_fx_monthly_trend.png" alt="Monthly FX Trend">
+    <div class="note">
+      <strong>Question:</strong> Are currency losses getting worse over time? | <strong>Number that matters:</strong> 6 straight negative months (Sep 2025 to Feb 2026 = -INR 2.78M), peaking at -INR 1,058.3k in Jan 2026.<br>
+      From Jan to Aug 2025, positive and negative months netted +INR 1.55M. Six straight losing months from Sep 2025 onward turned the full 14-month FX total negative (-INR 1,230,050.67).
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <img src="charts/w5_chart2_fx_drift_distribution.png" alt="FX Drift Distribution">
+    <div class="note">
+      <strong>Question:</strong> How far do FX rates drift between booking and settlement? | <strong>Number that matters:</strong> 684 of 1,250 orders (54.7%) fall in 1-3% moderate drift and account for -INR 1.81M net loss.<br>
+      Large swings over 3% actually netted +INR 486.4k, while routine 1-3% drift produced -INR 10.94M losses vs +INR 9.13M gains because bigger shipments settled on negative-drift days.
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <img src="charts/w5_chart3_currency_client_comparison.png" alt="Currency FX Comparison">
+    <div class="note">
+      <strong>Question:</strong> Which of our 10 currencies create the biggest INR FX losses? | <strong>Number that matters:</strong> EUR (-INR 1,307.5k), SAR (-INR 566.3k), SGD (-INR 519.6k).<br>
+      EUR alone lost more than the entire portfolio net loss (-INR 1.31M across 289 shipments), partially offset by AUD (+INR 438.9k), ZAR (+INR 344.2k), and AED (+INR 336.4k). Top client loss: Cape Cross Importers (-INR 738,322.64, 5/27 flagged).
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <img src="charts/w5_chart4_size_vs_fx_correlation.png" alt="Invoice Size vs FX Swing">
+    <div class="note">
+      <strong>Question:</strong> What drives large FX swings, invoice size or compliance flags? | <strong>Number that matters:</strong> Pearson r = 0.8138 (Booked Order Value vs Absolute FX Swing).<br>
+      Checking compliance flags against FX proved that compliance holds (198 orders, +INR 143.2k FX) do not cause FX direction losses (compliant orders lost -INR 1,373.3k); huge FX swings are driven primarily by invoice ticket size on unhedged EUR/SAR/SGD lanes.
+    </div>
+  </div>
+
+  <h2>2. Top Client FX Losses vs. Gains (from reports/currency_client_summary.csv)</h2>
+  <table>
+    <thead><tr><th>Client (p134_clients / da_customer_profiles)</th><th>Country &amp; Currency</th><th>Orders</th><th>Compliance Flagged</th><th>Net FX Gain/Loss (INR)</th></tr></thead>
+    <tbody>
+      <tr><td>Cape Cross Importers</td><td>Saudi Arabia (SAR)</td><td>27</td><td>5</td><td style="color:#dc2626"><strong>-INR 738,322.64</strong></td></tr>
+      <tr><td>Crescent Star Imports</td><td>Germany (EUR)</td><td>19</td><td>0</td><td style="color:#dc2626"><strong>-INR 680,041.99</strong></td></tr>
+      <tr><td>Rotterdam Logistics Group</td><td>Japan (JPY)</td><td>27</td><td>5</td><td style="color:#dc2626"><strong>-INR 644,678.23</strong></td></tr>
+      <tr><td>Amsterdam Port Traders</td><td>Australia (AUD)</td><td>32</td><td>5</td><td style="color:#dc2626"><strong>-INR 565,926.10</strong></td></tr>
+      <tr><td>Marseille Cargo Ltd</td><td>Australia (AUD)</td><td>26</td><td>6</td><td style="color:#15803d"><strong>+INR 796,829.93</strong></td></tr>
+      <tr><td>East Asia Freight Logistics</td><td>United States (USD)</td><td>25</td><td>4</td><td style="color:#15803d"><strong>+INR 641,790.55</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Acceptance Criterion Check &amp; Remaining Gaps Before Final Sign-Off</h2>
+  <table>
+    <thead><tr><th>Item Checked</th><th>Status</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>10-Currency Booking vs Settlement Variance</td><td><strong>Met</strong></td><td>Booked INR 1,725,370,544.36 vs Realized INR 1,724,140,493.69 = -INR 1,230,050.67 (0 mismatches).</td></tr>
+      <tr><td>Client FX + Compliance Export Table</td><td><strong>Fixed &amp; Met</strong></td><td>Added <code>reports/currency_client_summary.csv</code> across all 50 clients from <code>da_customer_profiles.csv</code>.</td></tr>
+      <tr><td>4 Labeled FX Charts</td><td><strong>Fixed &amp; Met</strong></td><td>Generated <code>w5_chart1</code> through <code>w5_chart4</code> with explicit questions &amp; key numbers on every chart.</td></tr>
+      <tr><td>Daily FX Rate Curve &amp; Forward Hedging Spreads</td><td><strong>Missing External Input</strong></td><td><code>p134_fx_rates.csv</code> daily curve and actual bank forward quotes from the CFO are not in the data pack, so hedge savings projections rely on spot drift distribution until Finance provides bank rates.</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,51 @@
+customer_id,company_name,country,currency,client_tier,orders,rev_booked_inr,rev_realized_inr,net_fx_gain_loss_inr,flagged_orders
+CUST-1023,Cape Cross Importers,Saudi Arabia,SAR,Tier 4 - Growth,27,39705091.23,38966768.59,-738322.64,5
+CUST-1015,Crescent Star Imports,Germany,EUR,Tier 2 - Enterprise,19,42922347.5,42242305.51,-680041.99,0
+CUST-1030,Rotterdam Logistics Group,Japan,JPY,Tier 2 - Enterprise,27,48675478.66,48030800.43,-644678.23,5
+CUST-1019,Amsterdam Port Traders,Australia,AUD,Tier 1 - Strategic,32,51457132.07,50891205.97,-565926.1,5
+CUST-1026,Emirates Trade Network,United Kingdom,GBP,Tier 4 - Growth,23,56717179.4,56250111.94,-467067.46,4
+CUST-1022,Gulf Horizon Trading,France,EUR,Tier 2 - Enterprise,22,31369159.74,30988822.4,-380337.34,2
+CUST-1005,Pacific Rim Trade Corp,Singapore,SGD,Tier 2 - Enterprise,33,55582084.56,55230470.35,-351614.21,4
+CUST-1041,Delta Rhine Traders,Singapore,SGD,Tier 1 - Strategic,23,29079299.06,28789847.47,-289451.59,2
+CUST-1010,Gallia Commerce SAS,France,EUR,Tier 3 - Mid-Market,23,16099996.48,15829005.0,-270991.48,2
+CUST-1045,Durban Export-Import SA,Canada,CAD,Tier 1 - Strategic,20,24140429.03,23894694.22,-245734.81,2
+CUST-1025,Helvetia & Rhine BV,United States,USD,Tier 2 - Enterprise,31,37606603.36,37373049.36,-233554.0,6
+CUST-1012,Safari Gateway Holdings,South Africa,ZAR,Tier 2 - Enterprise,29,31909004.63,31718274.19,-190730.44,3
+CUST-1020,Great Lakes Machinery,Netherlands,EUR,Tier 1 - Strategic,12,9850519.44,9678962.57,-171556.87,2
+CUST-1001,Apex Global Logistics,United States,USD,Tier 1 - Strategic,21,19511377.43,19347723.74,-163653.69,2
+CUST-1046,Keystone Components US,France,EUR,Tier 1 - Strategic,22,18440358.92,18286734.88,-153624.04,4
+CUST-1011,Desert Sands Enterprise,Saudi Arabia,SAR,Tier 2 - Enterprise,23,35742324.67,35597827.16,-144497.51,4
+CUST-1040,Sydney Harbour Logistics,United Arab Emirates,AED,Tier 1 - Strategic,28,31787325.21,31647875.45,-139449.76,4
+CUST-1013,TransAtlantic Engineering,United States,USD,Tier 1 - Strategic,22,29440251.59,29320318.48,-119933.11,3
+CUST-1037,Abu Dhabi Commercial Goods,United States,USD,Tier 4 - Growth,20,23061765.63,22945496.18,-116269.45,3
+CUST-1021,Eiffel Industrial SARL,Canada,CAD,Tier 3 - Mid-Market,31,21211270.16,21104307.36,-106962.8,6
+CUST-1003,Zephyr Industrial AG,Germany,EUR,Tier 1 - Strategic,23,24180768.67,24100146.22,-80622.45,7
+CUST-1008,Vanderbilt & Sons,Netherlands,EUR,Tier 1 - Strategic,32,46280434.5,46221675.32,-58759.18,5
+CUST-1027,Sunway Cargo Corp,Germany,EUR,Tier 4 - Growth,23,30110832.32,30069205.04,-41627.28,3
+CUST-1007,Southern Cross Trading,Australia,AUD,Tier 4 - Growth,23,33617889.35,33587645.97,-30243.38,4
+CUST-1009,Maple Leaf Wholesale,Canada,CAD,Tier 1 - Strategic,28,18268226.5,18251972.41,-16254.09,6
+CUST-1034,Pretoria Industrial Supplies,France,EUR,Tier 2 - Enterprise,31,53054443.66,53060112.24,5668.58,5
+CUST-1044,Jeddah Industrial Hub,Netherlands,EUR,Tier 4 - Growth,25,21821914.47,21837924.8,16010.33,3
+CUST-1050,Kangaroo Industrial Solutions,United Kingdom,GBP,Tier 3 - Mid-Market,24,32979494.67,32997679.66,18184.99,4
+CUST-1017,Kyoto Precision Ltd,Singapore,SGD,Tier 1 - Strategic,23,14244861.42,14273692.41,28830.99,6
+CUST-1014,Bavaria Tech Distribution,United Kingdom,GBP,Tier 3 - Mid-Market,19,19482344.16,19525395.94,43051.78,5
+CUST-1024,Titan Heavy Spares,South Africa,ZAR,Tier 2 - Enterprise,21,14026959.67,14081208.91,54249.24,3
+CUST-1006,Nippon Precision Goods,Japan,JPY,Tier 3 - Mid-Market,18,21695406.66,21757006.58,61599.92,4
+CUST-1016,Singapore Straits Ltd,United Arab Emirates,AED,Tier 3 - Mid-Market,27,24944935.05,25014022.31,69087.26,3
+CUST-1038,Marina Bay Global,United Kingdom,GBP,Tier 4 - Growth,16,11826708.87,11910889.29,84180.42,1
+CUST-1029,Gold Coast Merchants,Singapore,SGD,Tier 1 - Strategic,37,71449755.46,71542429.91,92674.45,5
+CUST-1039,Osaka Heavy Industries,Germany,EUR,Tier 3 - Mid-Market,20,34148617.67,34268700.41,120082.74,4
+CUST-1047,Berlin Machinery Group,Saudi Arabia,SAR,Tier 3 - Mid-Market,27,23900541.77,24035233.18,134691.41,3
+CUST-1042,Vancouver Pacific Logistics,Japan,JPY,Tier 2 - Enterprise,23,28656680.18,28818512.03,161831.85,2
+CUST-1035,Manhattan Procurement Inc,Saudi Arabia,SAR,Tier 2 - Enterprise,23,17845408.83,18027187.63,181778.8,2
+CUST-1028,Tokyo Global Partners,United Arab Emirates,AED,Tier 2 - Enterprise,23,38219381.88,38404517.2,185135.32,3
+CUST-1033,Riyadh Commercial Corp,Canada,CAD,Tier 1 - Strategic,26,21138791.39,21349041.95,210250.56,4
+CUST-1004,Al-Futtaim Supply Chain,United Arab Emirates,AED,Tier 3 - Mid-Market,21,15883999.71,16105640.29,221640.58,5
+CUST-1036,Cologne Auto Works,South Africa,ZAR,Tier 1 - Strategic,24,32212501.48,32439137.16,226635.68,6
+CUST-1031,Ontario Distribution Hub,Australia,AUD,Tier 4 - Growth,19,27571190.02,27809437.44,238247.42,0
+CUST-1048,Sharjah Trading House,South Africa,ZAR,Tier 2 - Enterprise,36,80001990.26,80255994.5,254004.24,6
+CUST-1032,Lyon Precision Tools,Netherlands,EUR,Tier 4 - Growth,37,77939386.94,78327661.5,388274.56,8
+CUST-1002,Nordic Horizon Imports,United Kingdom,GBP,Tier 1 - Strategic,21,38974033.01,39420494.3,446461.29,7
+CUST-1018,Aussie Bulk Distributors,Japan,JPY,Tier 4 - Growth,41,90128460.74,90619121.08,490660.34,6
+CUST-1049,East Asia Freight Logistics,United States,USD,Tier 2 - Enterprise,25,57204530.91,57846321.46,641790.55,4
+CUST-1043,Marseille Cargo Ltd,Australia,AUD,Tier 3 - Mid-Market,26,49251055.37,50047885.3,796829.93,6
