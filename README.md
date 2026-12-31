@@ -168,3 +168,8 @@ Week 5 FX Analysis & Charts Script: week5_fx_analysis.py (./week5_fx_analysis.py
 9. Week 6 Kanban Evidence: Client Profitability Ranked (50 Accounts)
 Client Profitability Ranked (Plain Text): week6 readme.md (./week6%20readme.md) | WEEK6_CLIENT_PROFITABILITY_RANKED.pdf (./WEEK6_CLIENT_PROFITABILITY_RANKED.pdf)
 Client Ranking Script & Charts: week6_client_profitability.py (./week6_client_profitability.py) -> reports/client_profitability_ranked.csv, charts/w6_chart1_top10_vs_bottom10_clients.png, w6_chart2_pareto_profit_concentration.png, w6_chart3_tier_profit_misalignment.png, w6_chart4_orders_vs_profit_clusters.png
+
+10. Week 7: Insight Validation (SQL vs Python), Compliance Flags Checks & Draft Dashboard
+Week 7 Report (Plain Text): week7 readme.md (./week7%20readme.md) | WEEK7_COMPLIANCE_AND_INSIGHT_VALIDATION.pdf (./WEEK7_COMPLIANCE_AND_INSIGHT_VALIDATION.pdf)
+5-KPI Draft Stakeholder Dashboard: WEEK7_DRAFT_COMPLIANCE_DASHBOARD.html (./WEEK7_DRAFT_COMPLIANCE_DASHBOARD.html) | reports/week7_compliance_pivot_summary.csv
+Automated SQL Compliance Verification: check_compliance_flags.py (./check_compliance_flags.py) -> 8/8 checks passing (reports/compliance_flag_checks.json)

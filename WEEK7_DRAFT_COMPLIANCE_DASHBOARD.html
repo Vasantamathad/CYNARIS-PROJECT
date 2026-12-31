@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TradeSight Week 7 - Draft Compliance &amp; Trade Risk Dashboard (5 KPIs)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; padding: 24px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .hdr { background: #0d2b33; color: #fff; padding: 20px 26px; border-radius: 10px; border-bottom: 4px solid #007f86; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .hdr h1 { margin: 0 0 4px 0; font-size: 20px; }
+  .hdr p { margin: 0; color: #cbd5e1; font-size: 12.5px; }
+  .btn { background: #007f86; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size: 12.5px; font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 20px 0; }
+  .kpi { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid #007f86; border-radius: 8px; padding: 14px 16px; }
+  .kpi.red { border-top-color: #dc2626; }
+  .kpi .lbl { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 700; }
+  .kpi .val { font-size: 22px; font-weight: 800; color: #0d2b33; margin: 4px 0; }
+  .kpi .sub { font-size: 11.5px; color: #475569; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 6px 0; font-size: 15.5px; color: #0d2b33; }
+  .card p.sub { margin: 0 0 12px 0; font-size: 12px; color: #64748b; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { background: #0d2b33; color: #fff; padding: 8px; text-align: left; }
+  td { border-bottom: 1px solid #e2e8f0; padding: 7px 8px; }
+  .ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <div>
+        <h1>TradeSight Export Analytics - Draft Stakeholder Dashboard (5 Core KPIs)</h1>
+        <p>Week 7 Insight Validation (SQL vs Python Cross-Checked) | Compliance Flags &amp; Margin Impact</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="index.html" class="btn">Full Executive Platform</a>
+        <a href="WEEK7_COMPLIANCE_AND_INSIGHT_VALIDATION.pdf" class="btn" style="background:#9abf00;color:#0d2b33;">Download Week 7 PDF</a>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi red"><div class="lbl">KPI 1: Exception Rate</div><div class="val">15.84%</div><div class="sub">198 flagged out of 1,250 orders</div></div>
+      <div class="kpi red"><div class="lbl">KPI 2: Customs Delay</div><div class="val">1,509 Days</div><div class="sub">Avg +7.62 delay days per hold</div></div>
+      <div class="kpi"><div class="lbl">KPI 3: Flagged Customs Fee</div><div class="val">INR 4.50M</div><div class="sub">INR 4,500,074.79 total fees</div></div>
+      <div class="kpi red"><div class="lbl">KPI 4: Margin Erosion</div><div class="val">-3.47 pp</div><div class="sub">27.47% flagged vs 30.94% clean</div></div>
+      <div class="kpi"><div class="lbl">KPI 5: Flagged OTD Rate</div><div class="val">0.0%</div><div class="sub">114 held, 71 late, 13 in transit</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Compliance Holds by Root Cause (SQL View vs CSV Pivot)</h2>
+        <p class="sub">Exact parity verified across all 6 exception types (0.00 INR difference)</p>
+        <canvas id="flagChart" height="210"></canvas>
+      </div>
+      <div class="card">
+        <h2>Where Flagged Orders Sit in Logistics Pipeline</h2>
+        <p class="sub">84 of 198 flagged shipments do not carry shipment_status = Customs Hold / Delayed</p>
+        <canvas id="statusChart" height="210"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>SQL vs Python Cross-Validation Table (reports/week7_compliance_pivot_summary.csv)</h2>
+      <p class="sub">Comparing SQLite view vw_compliance_risk_register directly against raw Python CSV sums</p>
+      <table>
+        <thead><tr><th>Compliance Flag Type</th><th>Risk Level</th><th>SQL Count</th><th>Python Count</th><th>Avg Delay</th><th>Customs Cost</th><th>Revenue at Risk</th><th>Cross-Check</th></tr></thead>
+        <tbody><tr><td><strong>Customs Inspection Hold</strong></td><td>Critical</td><td>40</td><td>40</td><td>8.28d</td><td>INR 1,238,891.18</td><td>INR 83.37M</td><td><span class='ok'>EXACT MATCH</span></td></tr><tr><td><strong>HS Code Discrepancy</strong></td><td>Moderate</td><td>37</td><td>37</td><td>7.38d</td><td>INR 658,109.11</td><td>INR 36.46M</td><td><span class='ok'>EXACT MATCH</span></td></tr><tr><td><strong>Fumigation / Phytosanitary Certificate Delay</strong></td><td>Moderate</td><td>34</td><td>34</td><td>7.26d</td><td>INR 610,006.24</td><td>INR 34.07M</td><td><span class='ok'>EXACT MATCH</span></td></tr><tr><td><strong>Documentation Incomplete</strong></td><td>Moderate</td><td>32</td><td>32</td><td>8.06d</td><td>INR 890,039.21</td><td>INR 58.08M</td><td><span class='ok'>EXACT MATCH</span></td></tr><tr><td><strong>Tariff Rate Query</strong></td><td>Low</td><td>30</td><td>30</td><td>6.83d</td><td>INR 782,296.77</td><td>INR 49.92M</td><td><span class='ok'>EXACT MATCH</span></td></tr><tr><td><strong>Country Sanctions Screening</strong></td><td>Critical</td><td>25</td><td>25</td><td>7.8d</td><td>INR 320,732.28</td><td>INR 14.26M</td><td><span class='ok'>EXACT MATCH</span></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    new Chart(document.getElementById('flagChart'), {
+      type: 'bar',
+      data: {
+        labels: ["Customs Inspection Hold", "HS Code Discrepancy", "Fumigation / Phytosanitary Certificate Delay", "Documentation Incomplete", "Tariff Rate Query", "Country Sanctions Screening"],
+        datasets: [{ label: 'Flagged Orders', data: [40, 37, 34, 32, 30, 25], backgroundColor: '#007f86' }]
+      },
+      options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } } }
+    });
+    new Chart(document.getElementById('statusChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Customs Hold / Delayed (114)', 'Delivered Late (71)', 'In Transit on Hold (13)'],
+        datasets: [{ data: [114, 71, 13], backgroundColor: ['#dc2626', '#f59e0b', '#3b82f6'] }]
+      },
+      options: { responsive: true }
+    });
+  </script>
+</body>
+</html>

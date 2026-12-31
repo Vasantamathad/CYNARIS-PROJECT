@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "check_id": "CHK-01",
+      "name": "Zero null or blank compliance_status or compliance_flag_type",
+      "status": "PASS",
+      "details": "nulls=0",
+      "inputs_needed": "fct_export_orders.compliance_status, compliance_flag_type"
+    },
+    {
+      "check_id": "CHK-02",
+      "name": "Flagged + Compliant orders partition all 1,250 shipments",
+      "status": "PASS",
+      "details": "flagged=198, compliant=1052",
+      "inputs_needed": "fct_export_orders.compliance_status"
+    },
+    {
+      "check_id": "CHK-03",
+      "name": "All flagged orders carry positive delay days and non-None root cause",
+      "status": "PASS",
+      "details": "bad_flagged=0",
+      "inputs_needed": "compliance_status, compliance_delay_days, compliance_flag_type"
+    },
+    {
+      "check_id": "CHK-04",
+      "name": "All compliant orders have 0 compliance delay days and flag_type = None",
+      "status": "PASS",
+      "details": "bad_comp=0",
+      "inputs_needed": "compliance_status, compliance_delay_days, compliance_flag_type"
+    },
+    {
+      "check_id": "CHK-05",
+      "name": "SQL views match Python raw CSV sums exactly across all 6 flag types",
+      "status": "PASS",
+      "details": "categories=6, mismatches=0",
+      "inputs_needed": "vw_compliance_risk_register, da_b2b_orders.csv"
+    },
+    {
+      "check_id": "CHK-06",
+      "name": "No compliance-flagged shipment falsely marked Delivered On-Time",
+      "status": "PASS",
+      "details": "otd_flagged=0",
+      "inputs_needed": "compliance_status, shipment_status"
+    },
+    {
+      "check_id": "CHK-07",
+      "name": "Flagged orders show non-zero customs surcharge floor (> INR 5,000)",
+      "status": "PASS",
+      "details": "min_customs=INR 6189.14",
+      "inputs_needed": "compliance_status, customs_handling_inr"
+    },
+    {
+      "check_id": "CHK-08",
+      "name": "All 198 flagged orders traced across Customs Hold (114), Delivered Late (71), and In Transit (13)",
+      "status": "PASS",
+      "details": "breakdown={'Customs Hold / Delayed': 114, 'Delivered Late': 71, 'In Transit': 13}",
+      "inputs_needed": "compliance_status, shipment_status, actual_delivery_date"
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

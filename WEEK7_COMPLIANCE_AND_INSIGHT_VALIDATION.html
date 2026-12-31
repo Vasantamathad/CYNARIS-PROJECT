@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TradeSight Week 7 - Insight Validation, Compliance Flags &amp; Draft Dashboard</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; max-width: 1000px; margin: 24px auto; padding: 0 24px; line-height: 1.5; font-size: 12.5px; }
+  .hdr { background: #0d2b33; color: #fff; padding: 20px 26px; border-radius: 8px; border-bottom: 4px solid #007f86; margin-bottom: 18px; }
+  .hdr h1 { margin: 0 0 6px 0; font-size: 19px; }
+  .hdr p { margin: 2px 0; color: #cbd5e1; font-size: 12px; }
+  h2 { color: #0d2b33; border-bottom: 2px solid #007f86; padding-bottom: 4px; margin-top: 22px; font-size: 15.5px; }
+  .box { background: #f8fafc; border-left: 4px solid #007f86; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 11.5px; }
+  th { background: #0d2b33; color: #fff; text-align: left; padding: 7px 8px; }
+  td { border-bottom: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: top; }
+  .ok { color: #15803d; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>TradeSight Export Analytics - Week 7: Insight Validation &amp; Draft Compliance Dashboard</h1>
+    <p>Prepared by: Vasanta Mathad | Draft Dashboard: https://cynaris.vercel.app/WEEK7_DRAFT_COMPLIANCE_DASHBOARD.html</p>
+    <p>Repo: https://github.com/Vasantamathad/CYNARIS-PROJECT | Cross-Check Script: check_compliance_flags.py (8/8 PASS)</p>
+  </div>
+
+  <h2>1. SQL vs Python Cross-Validation (6 Compliance Root Causes)</h2>
+  <table>
+    <thead><tr><th>Flag Category</th><th>Risk</th><th>SQL Count</th><th>Python Count</th><th>Avg Delay</th><th>Customs Cost</th><th>Revenue at Risk</th><th>Parity</th></tr></thead>
+    <tbody><tr><td><strong>Customs Inspection Hold</strong></td><td>Critical</td><td>40</td><td>40</td><td>8.28d</td><td>INR 1,238,891.18</td><td>INR 83.37M</td><td><span class='ok'>EXACT MATCH</span></td></tr><tr><td><strong>HS Code Discrepancy</strong></td><td>Moderate</td><td>37</td><td>37</td><td>7.38d</td><td>INR 658,109.11</td><td>INR 36.46M</td><td><span class='ok'>EXACT MATCH</span></td></tr><tr><td><strong>Fumigation / Phytosanitary Certificate Delay</strong></td><td>Moderate</td><td>34</td><td>34</td><td>7.26d</td><td>INR 610,006.24</td><td>INR 34.07M</td><td><span class='ok'>EXACT MATCH</span></td></tr><tr><td><strong>Documentation Incomplete</strong></td><td>Moderate</td><td>32</td><td>32</td><td>8.06d</td><td>INR 890,039.21</td><td>INR 58.08M</td><td><span class='ok'>EXACT MATCH</span></td></tr><tr><td><strong>Tariff Rate Query</strong></td><td>Low</td><td>30</td><td>30</td><td>6.83d</td><td>INR 782,296.77</td><td>INR 49.92M</td><td><span class='ok'>EXACT MATCH</span></td></tr><tr><td><strong>Country Sanctions Screening</strong></td><td>Critical</td><td>25</td><td>25</td><td>7.8d</td><td>INR 320,732.28</td><td>INR 14.26M</td><td><span class='ok'>EXACT MATCH</span></td></tr></tbody>
+  </table>
+
+  <h2>2. SQL Data Quality Audit: Compliance &amp; FX Fields</h2>
+  <div class="box">
+    <strong>Key SQL Discovery:</strong> Filtering on <code>shipment_status = 'Customs Hold / Delayed'</code> misses 84 flagged shipments (71 in <em>Delivered Late</em> + 13 in <em>In Transit</em>), so querying <code>compliance_status = 'Exception Flagged'</code> is mandatory to capture all 198 holds (0% OTD).<br>
+    <strong>Missing Values &amp; Outliers:</strong> 0 nulls in compliance or FX rate columns; 13 of 66 <em>In Transit</em> rows carry active compliance flags. Customs fees show 100 upper IQR outliers (&gt;INR 48.4k, max INR 217.3k) from real high-value orders + inspection surcharges (min INR 6,189.14 on flagged rows) and are kept intact.
+  </div>
+
+  <h2>3. Concrete SQL Pass/Fail Checklist (check_compliance_flags.py — 8/8 PASS)</h2>
+  <table>
+    <thead><tr><th>Check ID</th><th>Rule Tested</th><th>Required Inputs</th><th>Result</th></tr></thead>
+    <tbody><tr><td><strong>CHK-01</strong></td><td>Zero null or blank compliance_status or compliance_flag_type</td><td><code>fct_export_orders.compliance_status, compliance_flag_type</code></td><td><strong style='color:#15803d'>PASS</strong> (nulls=0)</td></tr><tr><td><strong>CHK-02</strong></td><td>Flagged + Compliant orders partition all 1,250 shipments</td><td><code>fct_export_orders.compliance_status</code></td><td><strong style='color:#15803d'>PASS</strong> (flagged=198, compliant=1052)</td></tr><tr><td><strong>CHK-03</strong></td><td>All flagged orders carry positive delay days and non-None root cause</td><td><code>compliance_status, compliance_delay_days, compliance_flag_type</code></td><td><strong style='color:#15803d'>PASS</strong> (bad_flagged=0)</td></tr><tr><td><strong>CHK-04</strong></td><td>All compliant orders have 0 compliance delay days and flag_type = None</td><td><code>compliance_status, compliance_delay_days, compliance_flag_type</code></td><td><strong style='color:#15803d'>PASS</strong> (bad_comp=0)</td></tr><tr><td><strong>CHK-05</strong></td><td>SQL views match Python raw CSV sums exactly across all 6 flag types</td><td><code>vw_compliance_risk_register, da_b2b_orders.csv</code></td><td><strong style='color:#15803d'>PASS</strong> (categories=6, mismatches=0)</td></tr><tr><td><strong>CHK-06</strong></td><td>No compliance-flagged shipment falsely marked Delivered On-Time</td><td><code>compliance_status, shipment_status</code></td><td><strong style='color:#15803d'>PASS</strong> (otd_flagged=0)</td></tr><tr><td><strong>CHK-07</strong></td><td>Flagged orders show non-zero customs surcharge floor (> INR 5,000)</td><td><code>compliance_status, customs_handling_inr</code></td><td><strong style='color:#15803d'>PASS</strong> (min_customs=INR 6189.14)</td></tr><tr><td><strong>CHK-08</strong></td><td>All 198 flagged orders traced across Customs Hold (114), Delivered Late (71), and In Transit (13)</td><td><code>compliance_status, shipment_status, actual_delivery_date</code></td><td><strong style='color:#15803d'>PASS</strong> (breakdown={'Customs Hold / Delayed': 114, 'Delivered Late': 71, 'In Transit': 13})</td></tr></tbody>
+  </table>
+</body>
+</html>

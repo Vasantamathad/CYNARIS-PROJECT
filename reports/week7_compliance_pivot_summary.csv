@@ -1,0 +1,7 @@
+compliance_flag_type,risk_level,sql_count,python_count,avg_delay_days,customs_handling_inr,revenue_at_risk_inr,sql_python_match
+Customs Inspection Hold,Critical,40,40,8.28,1238891.18,83366948.28,EXACT MATCH
+HS Code Discrepancy,Moderate,37,37,7.38,658109.11,36458252.31,EXACT MATCH
+Fumigation / Phytosanitary Certificate Delay,Moderate,34,34,7.26,610006.24,34070606.03,EXACT MATCH
+Documentation Incomplete,Moderate,32,32,8.06,890039.21,58075537.84,EXACT MATCH
+Tariff Rate Query,Low,30,30,6.83,782296.77,49918254.34,EXACT MATCH
+Country Sanctions Screening,Critical,25,25,7.8,320732.28,14259876.16,EXACT MATCH
