@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TradeSight Export Analytics - Week 6 Client Profitability Ranked</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; max-width: 1000px; margin: 24px auto; padding: 0 24px; line-height: 1.55; font-size: 13px; }
+  .hdr { background: #0d2b33; color: #fff; padding: 20px 26px; border-radius: 8px; border-bottom: 4px solid #007f86; margin-bottom: 20px; }
+  .hdr h1 { margin: 0 0 6px 0; font-size: 19px; }
+  .hdr p { margin: 2px 0; color: #cbd5e1; font-size: 12px; }
+  h2 { color: #0d2b33; border-bottom: 2px solid #007f86; padding-bottom: 4px; margin-top: 24px; font-size: 16px; }
+  .chart-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 18px; background: #fff; page-break-inside: avoid; }
+  .chart-card img { width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 4px; }
+  .note { background: #f8fafc; border-left: 4px solid #007f86; padding: 10px 14px; margin-top: 10px; font-size: 12.5px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 11.5px; }
+  th { background: #0d2b33; color: #fff; text-align: left; padding: 7px 8px; }
+  td { border-bottom: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: top; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>TradeSight Export Analytics - Week 6: Client Profitability Ranked (50 Accounts)</h1>
+    <p>Prepared by: Vasanta Mathad | Source: da_b2b_orders.csv (p134_shipments.csv) &amp; da_customer_profiles.csv | Script: week6_client_profitability.py</p>
+    <p>Repo: https://github.com/Vasantamathad/CYNARIS-PROJECT | Live BI: https://cynaris.vercel.app/</p>
+  </div>
+
+  <h2>1. Four Labeled Client Profitability Charts</h2>
+  <div class="chart-card"><img src="charts/w6_chart1_top10_vs_bottom10_clients.png" alt="Top 10 vs Bottom 10">
+    <div class="note"><strong>Takeaway:</strong> #1 Aussie Bulk Distributors (INR 25.74M) generates 9.6x more profit than #50 Great Lakes Machinery (INR 2.67M). Three of the Top 5 clients sit in Tier 4 Growth.</div>
+  </div>
+  <div class="chart-card"><img src="charts/w6_chart2_pareto_profit_concentration.png" alt="Pareto Concentration">
+    <div class="note"><strong>Takeaway:</strong> Top 10 clients (20%) earn 37.44% (INR 185.23M) and Top 20 earn 59.96% (INR 296.66M), while the Bottom 10 earn 9.40% (INR 46.53M).</div>
+  </div>
+  <div class="chart-card"><img src="charts/w6_chart3_tier_profit_misalignment.png" alt="Tier Misalignment">
+    <div class="note"><strong>Takeaway:</strong> Tier 4 Growth averages INR 12.02M profit/client (+37.8% above Tier 1 Strategic at INR 8.72M), showing CRM tiers need re-alignment.</div>
+  </div>
+  <div class="chart-card"><img src="charts/w6_chart4_orders_vs_profit_clusters.png" alt="Frequency vs Profit Clusters">
+    <div class="note"><strong>Takeaway:</strong> Order frequency correlates strongly with gross profit (r = 0.7623). 7 Core Champions drive 28.0% of profit, while 7 Cooling accounts average 56.0 days recency.</div>
+  </div>
+
+  <h2>2. Top 10 Most Profitable B2B Clients (from reports/client_profitability_ranked.csv)</h2>
+  <table><thead><tr><th>Rank</th><th>Company</th><th>Country</th><th>CRM Tier</th><th>Orders</th><th>Revenue</th><th>Gross Profit</th><th>Margin %</th><th>Cum. Share</th></tr></thead>
+  <tbody><tr><td><strong>#1</strong></td><td>Aussie Bulk Distributors</td><td>Japan</td><td>Tier 4 - Growth</td><td>41</td><td>INR 90.62M</td><td><strong>INR 25.74M</strong></td><td>28.4%</td><td>5.2%</td></tr><tr><td><strong>#2</strong></td><td>Sharjah Trading House</td><td>South Africa</td><td>Tier 2 - Enterprise</td><td>36</td><td>INR 80.26M</td><td><strong>INR 23.31M</strong></td><td>29.05%</td><td>9.91%</td></tr><tr><td><strong>#3</strong></td><td>Lyon Precision Tools</td><td>Netherlands</td><td>Tier 4 - Growth</td><td>37</td><td>INR 78.33M</td><td><strong>INR 22.77M</strong></td><td>29.07%</td><td>14.52%</td></tr><tr><td><strong>#4</strong></td><td>Gold Coast Merchants</td><td>Singapore</td><td>Tier 1 - Strategic</td><td>37</td><td>INR 71.54M</td><td><strong>INR 21.00M</strong></td><td>29.35%</td><td>18.76%</td></tr><tr><td><strong>#5</strong></td><td>Emirates Trade Network</td><td>United Kingdom</td><td>Tier 4 - Growth</td><td>23</td><td>INR 56.25M</td><td><strong>INR 16.57M</strong></td><td>29.46%</td><td>22.11%</td></tr><tr><td><strong>#6</strong></td><td>East Asia Freight Logistics</td><td>United States</td><td>Tier 2 - Enterprise</td><td>25</td><td>INR 57.85M</td><td><strong>INR 15.91M</strong></td><td>27.51%</td><td>25.33%</td></tr><tr><td><strong>#7</strong></td><td>Pacific Rim Trade Corp</td><td>Singapore</td><td>Tier 2 - Enterprise</td><td>33</td><td>INR 55.23M</td><td><strong>INR 15.77M</strong></td><td>28.55%</td><td>28.52%</td></tr><tr><td><strong>#8</strong></td><td>Pretoria Industrial Supplies</td><td>France</td><td>Tier 2 - Enterprise</td><td>31</td><td>INR 53.06M</td><td><strong>INR 15.27M</strong></td><td>28.78%</td><td>31.6%</td></tr><tr><td><strong>#9</strong></td><td>Vanderbilt & Sons</td><td>Netherlands</td><td>Tier 1 - Strategic</td><td>32</td><td>INR 46.22M</td><td><strong>INR 14.66M</strong></td><td>31.71%</td><td>34.56%</td></tr><tr><td><strong>#10</strong></td><td>Marseille Cargo Ltd</td><td>Australia</td><td>Tier 3 - Mid-Market</td><td>26</td><td>INR 50.05M</td><td><strong>INR 14.23M</strong></td><td>28.43%</td><td>37.44%</td></tr></tbody></table>
+
+  <h2>3. Bottom 10 B2B Clients (Re-tiering &amp; Retention Focus)</h2>
+  <table><thead><tr><th>Rank</th><th>Company</th><th>Country</th><th>CRM Tier</th><th>Orders</th><th>Revenue</th><th>Gross Profit</th><th>Margin %</th><th>Flagged Orders</th></tr></thead>
+  <tbody><tr><td><strong>#41</strong></td><td>Apex Global Logistics</td><td>United States</td><td>Tier 1 - Strategic</td><td>21</td><td>INR 19.35M</td><td><strong>INR 5.74M</strong></td><td>29.69%</td><td>2</td></tr><tr><td><strong>#42</strong></td><td>Riyadh Commercial Corp</td><td>Canada</td><td>Tier 1 - Strategic</td><td>26</td><td>INR 21.35M</td><td><strong>INR 5.70M</strong></td><td>26.71%</td><td>4</td></tr><tr><td><strong>#43</strong></td><td>Keystone Components US</td><td>France</td><td>Tier 1 - Strategic</td><td>22</td><td>INR 18.29M</td><td><strong>INR 5.64M</strong></td><td>30.87%</td><td>4</td></tr><tr><td><strong>#44</strong></td><td>Maple Leaf Wholesale</td><td>Canada</td><td>Tier 1 - Strategic</td><td>28</td><td>INR 18.25M</td><td><strong>INR 5.51M</strong></td><td>30.17%</td><td>6</td></tr><tr><td><strong>#45</strong></td><td>Al-Futtaim Supply Chain</td><td>United Arab Emirates</td><td>Tier 3 - Mid-Market</td><td>21</td><td>INR 16.11M</td><td><strong>INR 5.12M</strong></td><td>31.78%</td><td>5</td></tr><tr><td><strong>#46</strong></td><td>Kyoto Precision Ltd</td><td>Singapore</td><td>Tier 1 - Strategic</td><td>23</td><td>INR 14.27M</td><td><strong>INR 4.29M</strong></td><td>30.04%</td><td>6</td></tr><tr><td><strong>#47</strong></td><td>Gallia Commerce SAS</td><td>France</td><td>Tier 3 - Mid-Market</td><td>23</td><td>INR 15.83M</td><td><strong>INR 4.13M</strong></td><td>26.08%</td><td>2</td></tr><tr><td><strong>#48</strong></td><td>Titan Heavy Spares</td><td>South Africa</td><td>Tier 2 - Enterprise</td><td>21</td><td>INR 14.08M</td><td><strong>INR 4.03M</strong></td><td>28.64%</td><td>3</td></tr><tr><td><strong>#49</strong></td><td>Marina Bay Global</td><td>United Kingdom</td><td>Tier 4 - Growth</td><td>16</td><td>INR 11.91M</td><td><strong>INR 3.69M</strong></td><td>30.96%</td><td>1</td></tr><tr><td><strong>#50</strong></td><td>Great Lakes Machinery</td><td>Netherlands</td><td>Tier 1 - Strategic</td><td>12</td><td>INR 9.68M</td><td><strong>INR 2.67M</strong></td><td>27.62%</td><td>2</td></tr></tbody></table>
+</body>
+</html>

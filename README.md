@@ -164,3 +164,7 @@ Chart Generator Script: week4_charts.py (./week4_charts.py) -> charts/chart1_mon
 8. Week 5: Currency Impact Computed, Labeled FX Charts & Client Compliance Evidence
 Week 5 Report (Plain Text): week5 readme.md (./week5%20readme.md) | WEEK5_CURRENCY_IMPACT_ANALYSIS.pdf (./WEEK5_CURRENCY_IMPACT_ANALYSIS.pdf)
 Week 5 FX Analysis & Charts Script: week5_fx_analysis.py (./week5_fx_analysis.py) -> charts/w5_chart1_fx_monthly_trend.png, w5_chart2_fx_drift_distribution.png, w5_chart3_currency_client_comparison.png, w5_chart4_size_vs_fx_correlation.png, reports/currency_client_summary.csv
+
+9. Week 6 Kanban Evidence: Client Profitability Ranked (50 Accounts)
+Client Profitability Ranked (Plain Text): week6 readme.md (./week6%20readme.md) | WEEK6_CLIENT_PROFITABILITY_RANKED.pdf (./WEEK6_CLIENT_PROFITABILITY_RANKED.pdf)
+Client Ranking Script & Charts: week6_client_profitability.py (./week6_client_profitability.py) -> reports/client_profitability_ranked.csv, charts/w6_chart1_top10_vs_bottom10_clients.png, w6_chart2_pareto_profit_concentration.png, w6_chart3_tier_profit_misalignment.png, w6_chart4_orders_vs_profit_clusters.png
